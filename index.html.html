@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="klasik">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1f6f54" />
+  <meta name="description" content="Ruang Hafalan Juz 30 — Ziyadah, Muroja'ah, Ujian, Target, Evaluasi, dan Rekap dengan dukungan Audio Offline IndexedDB." />
+  <title>Ruang Hafalan Juz 30 — Terpadu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 6 TEMA WARNA MUSHAF (CSS VARIABLES) ===== */
+    :root, [data-theme="klasik"] {
+      --bg: #f6f1e6;
+      --surface: #fffdf8;
+      --surface-2: #efe7d6;
+      --text: #2a241b;
+      --muted: #6b5f4c;
+      --primary: #1f6f54;
+      --primary-2: #15523e;
+      --primary-soft: rgba(31, 111, 84, 0.12);
+      --accent: #b8892b;
+      --accent-soft: rgba(184, 137, 43, 0.16);
+      --danger: #c0392b;
+      --danger-soft: rgba(192, 57, 43, 0.12);
+      --border: #dfd3be;
+      --shadow: 0 4px 16px rgba(42, 36, 27, 0.08);
+      --arab-bg: #fffaf0;
+      --mask-bg: #d9ccb4;
+      --mask-text: #7d6e56;
+    }
+    [data-theme="malam"] {
+      --bg: #0f1419;
+      --surface: #182028;
+      --surface-2: #212c37;
+      --text: #e9eef3;
+      --muted: #98a6b5;
+      --primary: #34b386;
+      --primary-2: #27906b;
+      --primary-soft: rgba(52, 179, 134, 0.16);
+      --accent: #e0b354;
+      --accent-soft: rgba(224, 179, 84, 0.18);
+      --danger: #e56256;
+      --danger-soft: rgba(229, 98, 86, 0.16);
+      --border: #2c3a47;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      --arab-bg: #141c24;
+      --mask-bg: #2a3745;
+      --mask-text: #8394a5;
+    }
+    [data-theme="zaitun"] {
+      --bg: #eff2eb;
+      --surface: #fbfcf9;
+      --surface-2: #e2e8da;
+      --text: #22291c;
+      --muted: #5a664e;
+      --primary: #4b6b33;
+      --primary-2: #395326;
+      --primary-soft: rgba(75, 107, 51, 0.12);
+      --accent: #a67c32;
+      --accent-soft: rgba(166, 124, 50, 0.16);
+      --danger: #b83b2e;
+      --danger-soft: rgba(184, 59, 46, 0.12);
+      --border: #ced7c2;
+      --shadow: 0 4px 16px rgba(34, 41, 28, 0.08);
+      --arab-bg: #f6f9f2;
+      --mask-bg: #cdd6c1;
+      --mask-text: #627054;
+    }
+    [data-theme="madinah"] {
+      --bg: #edf3f8;
+      --surface: #fafdff;
+      --surface-2: #dce8f2;
+      --text: #182633;
+      --muted: #51667a;
+      --primary: #1c5d8c;
+      --primary-2: #14466b;
+      --primary-soft: rgba(28, 93, 140, 0.12);
+      --accent: #c48d2b;
+      --accent-soft: rgba(196, 141, 43, 0.16);
+      --danger: #c0392b;
+      --danger-soft: rgba(192, 57, 43, 0.12);
+      --border: #c6d7e6;
+      --shadow: 0 4px 16px rgba(24, 38, 51, 0.08);
+      --arab-bg: #f4f9fd;
+      --mask-bg: #c6d6e4;
+      --mask-text: #566b7e;
+    }
+    [data-theme="kurma"] {
+      --bg: #f7ece4;
+      --surface: #fff9f5;
+      --surface-2: #eddacc;
+      --text: #332018;
+      --muted: #78584a;
+      --primary: #9c4a2d;
+      --primary-2: #7a3821;
+      --primary-soft: rgba(156, 74, 45, 0.12);
+      --accent: #c78b2a;
+      --accent-soft: rgba(199, 139, 42, 0.16);
+      --danger: #b52b27;
+      --danger-soft: rgba(181, 43, 39, 0.12);
+      --border: #dfc3b0;
+      --shadow: 0 4px 16px rgba(51, 32, 24, 0.08);
+      --arab-bg: #fff5ee;
+      --mask-bg: #dfc5b4;
+      --mask-text: #7a5c4b;
+    }
+    [data-theme="zamrud"] {
+      --bg: #0c1714;
+      --surface: #13241f;
+      --surface-2: #1b332c;
+      --text: #e6f2ed;
+      --muted: #8fb0a3;
+      --primary: #2bbf8a;
+      --primary-2: #20966c;
+      --primary-soft: rgba(43, 191, 138, 0.16);
+      --accent: #deb14e;
+      --accent-soft: rgba(222, 177, 78, 0.18);
+      --danger: #e2645a;
+      --danger-soft: rgba(226, 100, 90, 0.16);
+      --border: #25443a;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+      --arab-bg: #0f1e1a;
+      --mask-bg: #234037;
+      --mask-text: #85a89a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .25s ease, color .25s ease;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .small { font-size: 0.8rem; }
+    .xs { font-size: 0.72rem; }
+    .bold { font-weight: 700; }
+    .flex { display: flex; align-items: center; gap: 8px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .flex-wrap { flex-wrap: wrap; }
+    .grid { display: grid; gap: 10px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mt-1 { margin-top: 4px; } .mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 4px; } .mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; }
+
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-weight: 700; font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .brand-text h1 { font-size: 0.95rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-text p { font-size: 0.7rem; color: var(--muted); }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: grid; place-items: center; font-size: 1rem;
+      transition: transform .1s ease, background .2s;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .container { max-width: 780px; margin: 0 auto; padding: 12px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .target-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+    .target-banner.murojaah {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      transition: all .15s ease; min-height: 38px;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-2); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .btn-sm { padding: 5px 9px; font-size: 0.78rem; min-height: 32px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+    .input, .select, .textarea {
+      width: 100%; padding: 8px 10px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-size: 0.85rem; outline: none; min-height: 38px;
+    }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+    .textarea { min-height: 68px; resize: vertical; }
+    label.field-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .badge-ok { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+    .badge-warn { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+
+    .toolbar-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .tb-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 7px 10px; border-radius: 10px; font-size: 0.78rem; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); white-space: nowrap;
+      min-height: 36px;
+    }
+    .tb-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .ayah-box {
+      background: var(--arab-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 14px;
+      margin: 10px 0;
+      text-align: center;
+    }
+    .arabic {
+      font-family: 'Amiri Quran', 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      font-size: clamp(1.65rem, 6vw, 2.4rem);
+      line-height: 2.15;
+      letter-spacing: 0;
+      word-spacing: 2px;
+    }
+    .word-token {
+      display: inline-block;
+      margin: 0 3px;
+      padding: 1px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+      user-select: none;
+    }
+    .word-token.masked {
+      background: var(--mask-bg);
+      color: var(--mask-text);
+      border: 1px dashed var(--border);
+      min-width: 48px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      vertical-align: middle;
+      line-height: 1.8;
+    }
+    .word-token.revealed {
+      background: var(--primary-soft);
+      color: var(--text);
+      border: 1px solid var(--primary);
+    }
+    .ayah-num {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 28px; height: 28px; padding: 0 6px;
+      border-radius: 999px; border: 1.5px solid var(--accent);
+      color: var(--accent); font-family: 'Inter', sans-serif; font-size: 0.78rem; font-weight: 700;
+      margin: 0 6px; vertical-align: middle;
+    }
+    .translation {
+      margin-top: 12px; padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.9rem; color: var(--muted); text-align: left;
+    }
+
+    .tikrar-row {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+      background: var(--surface-2); border-radius: 12px; padding: 10px 12px; border: 1px solid var(--border);
+    }
+    .progress-bar { width: 100%; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .progress-bar.thin { height: 6px; background: var(--surface); border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width .25s ease; }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 12px rgba(0,0,0,0.06);
+    }
+    .nav-tab {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 5px 2px; border-radius: 10px; font-size: 0.65rem; font-weight: 600;
+      color: var(--muted); transition: all .15s;
+    }
+    .nav-tab .nav-ico { font-size: 1.1rem; line-height: 1.1; }
+    .nav-tab.active { color: var(--primary); background: var(--primary-soft); }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 560px) { .kpi-grid.kpi-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px;
+    }
+    .kpi-label { font-size: 0.7rem; color: var(--muted); font-weight: 600; }
+    .kpi-val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 8px; }
+    .cal-head { text-align: center; font-size: 0.7rem; font-weight: 700; color: var(--muted); padding: 4px 0; }
+    .cal-cell {
+      aspect-ratio: 1 / 1; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 600; position: relative; cursor: pointer;
+    }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+    .cal-cell.today { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .cal-cell.selected { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .cal-cell.achieved { border-color: var(--primary); }
+    .cal-cell.missed { border-color: var(--danger); }
+    .cal-mark {
+      position: absolute; top: 2px; right: 3px;
+      font-size: 0.62rem; font-weight: 800; line-height: 1;
+    }
+    .cal-mark.ok { color: var(--primary); }
+    .cal-mark.fail { color: var(--danger); }
+    .cal-dots { display: flex; gap: 3px; margin-top: 2px; }
+    .dot { width: 5px; height: 5px; border-radius: 50%; }
+    .dot-h { background: var(--primary); }
+    .dot-m { background: var(--accent); }
+
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    th, td { padding: 8px 10px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--surface-2); font-weight: 700; color: var(--muted); }
+    tr:last-child td { border-bottom: none; }
+
+    .ayah-chip-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-top: 8px;
+    }
+    .ayah-chip {
+      padding: 6px 4px; border-radius: 8px; font-size: 0.75rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface); text-align: center; cursor: pointer;
+    }
+    .ayah-chip.hafal { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .ayah-chip.mutqin { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex; justify-content: flex-end;
+    }
+    .overlay.center { justify-content: center; align-items: center; padding: 14px; }
+    .drawer {
+      width: min(350px, 92vw); height: 100%;
+      background: var(--surface); border-left: 1px solid var(--border);
+      padding: 16px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal {
+      width: min(460px, 96vw); max-height: 86vh; overflow-y: auto;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      z-index: 80; background: var(--text); color: var(--surface);
+      padding: 9px 16px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      max-width: 90vw; text-align: center;
+      pointer-events: none;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 5px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .seg-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+    .seg-tab { padding: 7px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .seg-tab.active { background: var(--primary); color: #fff; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 11px 12px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border); font-weight: 600; font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+    .quiz-opt.correct { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .quiz-opt.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .svg-chart { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-icon">٣٠</div>
+      <div class="brand-text">
+        <h1>Ruang Hafalan Juz 30</h1>
+        <p id="api-status">Memuat data lokal...</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="icon-btn" id="btn-feedback" title="Masukan & Bantuan" aria-label="Masukan & Bantuan">💬</button>
+      <button type="button" class="icon-btn" id="btn-guide" title="Panduan" aria-label="Panduan">❓</button>
+      <button type="button" class="icon-btn" id="btn-drawer" title="Opsi & Tema" aria-label="Opsi">⚙</button>
+    </div>
+  </header>
+
+  <audio id="quran-audio" preload="none"></audio>
+
+  <main class="container">
+    <section id="tab-ziyadah" class="tab-view"></section>
+    <section id="tab-murojaah" class="tab-view hidden"></section>
+    <section id="tab-ujian" class="tab-view hidden"></section>
+    <section id="tab-target" class="tab-view hidden"></section>
+    <section id="tab-evaluasi" class="tab-view hidden"></section>
+    <section id="tab-rekap" class="tab-view hidden"></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <button type="button" class="nav-tab active" data-tab="ziyadah"><span class="nav-ico">📖</span><span>Ziyadah</span></button>
+    <button type="button" class="nav-tab" data-tab="murojaah"><span class="nav-ico">🔁</span><span>Muroja'ah</span></button>
+    <button type="button" class="nav-tab" data-tab="ujian"><span class="nav-ico">📝</span><span>Ujian</span></button>
+    <button type="button" class="nav-tab" data-tab="target"><span class="nav-ico">🎯</span><span>Target</span></button>
+    <button type="button" class="nav-tab" data-tab="evaluasi"><span class="nav-ico">📊</span><span>Evaluasi</span></button>
+    <button type="button" class="nav-tab" data-tab="rekap"><span class="nav-ico">🗂</span><span>Rekap</span></button>
+  </nav>
+
+  <!-- Modal Rincian Ayat Mutqin / Hafal -->
+  <div id="surah-detail-overlay" class="overlay center hidden" role="dialog" aria-modal="true" aria-label="Rincian Surat">
+    <div class="modal" id="surah-detail-modal"></div>
+  </div>
+
+  <!-- Drawer Opsi -->
+  <div id="drawer-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Opsi Aplikasi">
+    <div class="drawer">
+      <div class="flex-between">
+        <h3>⚙ Opsi & Pengaturan</h3>
+        <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="Tutup">✕</button>
+      </div>
+      <div>
+        <label class="field-label" for="opt-theme">Tema Warna Mushaf</label>
+        <select id="opt-theme" class="select">
+          <option value="klasik">Mushaf Klasik</option>
+          <option value="malam">Malam Tenang</option>
+          <option value="zaitun">Marmer Zaitun</option>
+          <option value="madinah">Biru Madinah</option>
+          <option value="kurma">Senja Kurma</option>
+          <option value="zamrud">Zamrud Gelap</option>
+        </select>
+      </div>
+      <div class="flex-between">
+        <span class="small bold">Tampilkan Terjemahan</span>
+        <button type="button" class="btn btn-sm" id="opt-toggle-trans">On</button>
+      </div>
+      <div class="flex-between">
+        <span class="small bold">Efek Suara Ujian</span>
+        <button type="button" class="btn btn-sm" id="opt-toggle-sfx">On</button>
+      </div>
+
+      <div class="panel" style="margin-top:4px">
+        <div class="flex-between mb-1">
+          <strong class="small">📦 Paket Offline Juz 30</strong>
+          <span class="badge badge-ok" id="drawer-offline-badge">0 / 564 ayat</span>
+        </div>
+        <p class="xs muted mb-2">Unduh seluruh audio Juz 30 ke perangkat (IndexedDB) agar bisa diputar tanpa internet.</p>
+        <div class="progress-bar thin mb-2">
+          <div class="progress-fill" id="drawer-offline-bar" style="width:0%"></div>
+        </div>
+        <div class="xs muted mb-2 hidden" id="drawer-offline-status">Menyiapkan unduhan...</div>
+        <div class="grid grid-2">
+          <button type="button" class="btn btn-primary btn-sm" id="opt-download-all">⬇ Unduh Semua</button>
+          <button type="button" class="btn btn-danger-soft btn-sm" id="opt-cancel-download" disabled>⏹ Batal</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-block mt-2" id="opt-clear-audio">🗑 Bersihkan Cache Audio</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--border)">
+      <button type="button" class="btn btn-soft btn-block" id="opt-sync-api">🔄 Muat Ulang Data API alquran.cloud</button>
+      <div class="grid grid-2">
+        <button type="button" class="btn btn-block" id="opt-export">⬇ Export JSON</button>
+        <label class="btn btn-block" style="cursor:pointer">
+          ⬆ Import JSON
+          <input type="file" id="opt-import" accept=".json" class="hidden">
+        </label>
+      </div>
+      <button type="button" class="btn btn-danger-soft btn-block" id="opt-reset">🗑 Reset Data (2 Langkah)</button>
+    </div>
+  </div>
+
+  <!-- Modal Panduan -->
+  <div id="guide-overlay" class="overlay center hidden" role="dialog" aria-modal="true" aria-label="Panduan Penggunaan">
+    <div class="modal">
+      <div class="flex-between mb-3">
+        <h3>❓ Panduan Singkat</h3>
+        <button type="button" class="icon-btn" id="btn-close-guide" aria-label="Tutup">✕</button>
+      </div>
+      <div class="small" style="display:flex;flex-direction:column;gap:8px;">
+        <p><strong>Intip Kata (Buka–Tutup):</strong> Ketuk kata yang ditutup untuk mengintip. Ketuk <strong>lagi</strong> kata yang sama untuk menutupnya kembali. Gunakan tombol <strong>Reset Intip</strong> untuk menutup semua kata sekaligus. Fitur ini aktif di Ziyadah, Muroja'ah, dan Ujian Kata.</p>
+        <p><strong>Status Hafal & Mutqin:</strong> Tandai ayat sebagai <em>Hafal</em> atau <em>Mutqin</em>. Di tab <strong>Rekap</strong>, ketuk nama surat untuk melihat rincian ayat mana yang sudah Mutqin, Hafal, atau Belum.</p>
+        <p><strong>Target & Kalender:</strong> Target harian Ziyadah & Muroja'ah muncul sederhana di atas tab masing-masing. Di kalender, tanda <strong>✓</strong> berarti tercapai dan <strong>✕</strong> berarti belum tercapai.</p>
+        <p><strong>Layout Ringkas:</strong> Detail Timer, Navigasi, Filter, dan Audio disembunyikan di balik tombol toolbar atas agar layar tetap lega di HP.</p>
+      </div>
+      <button type="button" class="btn btn-primary btn-block mt-4" id="btn-guide-ok">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- Modal Feedback -->
+  <div id="feedback-overlay" class="overlay center hidden" role="dialog" aria-modal="true" aria-label="Masukan dan Bantuan">
+    <div class="modal">
+      <div class="flex-between mb-3">
+        <div>
+          <h3>💬 Masukan & Bantuan</h3>
+          <p class="xs muted">Ruang Hafalan Juz 30 • <strong>v2.2</strong></p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-close-feedback" aria-label="Tutup">✕</button>
+      </div>
+      <div class="grid grid-2 mb-2">
+        <div>
+          <label class="field-label" for="fb-category">Kategori</label>
+          <select id="fb-category" class="select">
+            <option value="Bug / Error">Bug / Error</option>
+            <option value="Saran Fitur">Saran Fitur</option>
+            <option value="Tampilan">Tampilan</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="fb-tab">Tab Terkait</label>
+          <select id="fb-tab" class="select">
+            <option value="Ziyadah">Ziyadah</option>
+            <option value="Muroja'ah">Muroja'ah</option>
+            <option value="Ujian">Ujian</option>
+            <option value="Target">Target</option>
+            <option value="Evaluasi">Evaluasi</option>
+            <option value="Rekap">Rekap</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="field-label" for="fb-message">Pesan</label>
+        <textarea id="fb-message" class="textarea" placeholder="Tulis kendala, saran, atau masukan Anda..."></textarea>
+      </div>
+      <div class="grid grid-2 mb-2">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-fb-copy">📋 Salin Laporan</button>
+        <button type="button" class="btn btn-soft btn-sm" id="btn-fb-device">📱 Salin Info Perangkat</button>
+      </div>
+      <button type="button" class="btn btn-block btn-sm" id="btn-fb-form">↗ Buka Form Masukan</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const FEEDBACK_FORM_URL = '';
+      const THEME_COLORS = {
+        klasik: '#1f6f54',
+        malam: '#34b386',
+        zaitun: '#4b6b33',
+        madinah: '#1c5d8c',
+        kurma: '#9c4a2d',
+        zamrud: '#2bbf8a'
+      };
+
+      const SURAHS_META = [
+        { num: 78, name: "An-Naba'", ar: "النبأ", count: 40 },
+        { num: 79, name: "An-Nazi'at", ar: "النازعات", count: 46 },
+        { num: 80, name: "'Abasa", ar: "عبس", count: 42 },
+        { num: 81, name: "At-Takwir", ar: "التكوير", count: 29 },
+        { num: 82, name: "Al-Infitar", ar: "الانفطار", count: 19 },
+        { num: 83, name: "Al-Mutaffifin", ar: "المطففين", count: 36 },
+        { num: 84, name: "Al-Insyiqaq", ar: "الانشقاق", count: 25 },
+        { num: 85, name: "Al-Buruj", ar: "البروج", count: 22 },
+        { num: 86, name: "At-Tariq", ar: "الطارق", count: 17 },
+        { num: 87, name: "Al-A'la", ar: "الأعلى", count: 19 },
+        { num: 88, name: "Al-Gasyiyah", ar: "الغاشية", count: 26 },
+        { num: 89, name: "Al-Fajr", ar: "الفجر", count: 30 },
+        { num: 90, name: "Al-Balad", ar: "البلد", count: 20 },
+        { num: 91, name: "Asy-Syams", ar: "الشمس", count: 15 },
+        { num: 92, name: "Al-Lail", ar: "الليل", count: 21 },
+        { num: 93, name: "Ad-Duha", ar: "الضحى", count: 11 },
+        { num: 94, name: "Asy-Syarh", ar: "الشرح", count: 8 },
+        { num: 95, name: "At-Tin", ar: "التين", count: 8 },
+        { num: 96, name: "Al-'Alaq", ar: "العلق", count: 19 },
+        { num: 97, name: "Al-Qadr", ar: "القدر", count: 5 },
+        { num: 98, name: "Al-Bayyinah", ar: "البينة", count: 8 },
+        { num: 99, name: "Az-Zalzalah", ar: "الزلزلة", count: 8 },
+        { num: 100, name: "Al-'Adiyat", ar: "العاديات", count: 11 },
+        { num: 101, name: "Al-Qari'ah", ar: "القارعة", count: 11 },
+        { num: 102, name: "At-Takasur", ar: "التكاثر", count: 8 },
+        { num: 103, name: "Al-'Asr", ar: "العصر", count: 3 },
+        { num: 104, name: "Al-Humazah", ar: "الهمزة", count: 9 },
+        { num: 105, name: "Al-Fil", ar: "الفيل", count: 5 },
+        { num: 106, name: "Quraisy", ar: "قريش", count: 4 },
+        { num: 107, name: "Al-Ma'un", ar: "الماعون", count: 7 },
+        { num: 108, name: "Al-Kausar", ar: "الكوثر", count: 3 },
+        { num: 109, name: "Al-Kafirun", ar: "الكافرون", count: 6 },
+        { num: 110, name: "An-Nasr", ar: "النصر", count: 3 },
+        { num: 111, name: "Al-Lahab", ar: "المسد", count: 5 },
+        { num: 112, name: "Al-Ikhlas", ar: "الإخلاص", count: 4 },
+        { num: 113, name: "Al-Falaq", ar: "الفلق", count: 5 },
+        { num: 114, name: "An-Nas", ar: "الناس", count: 6 }
+      ];
+      const TOTAL_JUZ30_AYAHS = SURAHS_META.reduce((a, s) => a + s.count, 0);
+
+      const LOCAL_FALLBACK = {
+        78: [
+          { n: 1, ar: "عَمَّ يَتَسَاءَلُونَ", tr: "Tentang apakah mereka saling bertanya-tanya?" },
+          { n: 2, ar: "عَنِ النَّبَإِ الْعَظِيمِ", tr: "Tentang berita yang besar (hari kebangkitan)," },
+          { n: 3, ar: "الَّذِي هُمْ فِيهِ مُخْتَلِفُونَ", tr: "yang dalam hal itu mereka berselisih." },
+          { n: 4, ar: "كَلَّا سَيَعْلَمُونَ", tr: "Tidak! Kelak mereka akan mengetahui," },
+          { n: 5, ar: "ثُمَّ كَلَّا سَيَعْلَمُونَ", tr: "sekali lagi tidak! Kelak mereka akan mengetahui." }
+        ],
+        112: [
+          { n: 1, ar: "قُلْ هُوَ اللَّهُ أَحَدٌ", tr: "Katakanlah (Muhammad), Dialah Allah, Yang Maha Esa." },
+          { n: 2, ar: "اللَّهُ الصَّمَدُ", tr: "Allah tempat meminta segala sesuatu." },
+          { n: 3, ar: "لَمْ يَلِدْ وَلَمْ يُولَدْ", tr: "(Allah) tidak beranak dan tidak pula diperanakkan." },
+          { n: 4, ar: "وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ", tr: "Dan tidak ada sesuatu yang setara dengan Dia." }
+        ],
+        113: [
+          { n: 1, ar: "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ", tr: "Katakanlah, Aku berlindung kepada Tuhan yang menguasai subuh (fajar)," },
+          { n: 2, ar: "مِنْ شَرِّ مَا خَلَقَ", tr: "dari kejahatan (makhluk yang) Dia ciptakan," },
+          { n: 3, ar: "وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ", tr: "dan dari kejahatan malam apabila telah gelap gulita," },
+          { n: 4, ar: "وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ", tr: "dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya)," },
+          { n: 5, ar: "وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ", tr: "dan dari kejahatan orang yang dengki apabila dia dengki." }
+        ],
+        114: [
+          { n: 1, ar: "قُلْ أَعُوذُ بِرَبِّ النَّاسِ", tr: "Katakanlah, Aku berlindung kepada Tuhannya manusia," },
+          { n: 2, ar: "مَلِكِ النَّاسِ", tr: "Raja manusia," },
+          { n: 3, ar: "إِلَٰهِ النَّاسِ", tr: "sembahan manusia," },
+          { n: 4, ar: "مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ", tr: "dari kejahatan (bisikan) setan yang bersembunyi," },
+          { n: 5, ar: "الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ", tr: "yang membisikkan (kejahatan) ke dalam dada manusia," },
+          { n: 6, ar: "مِنَ الْجِنَّةِ وَالنَّاسِ", tr: "dari (golongan) jin dan manusia." }
+        ]
+      };
+
+      const STORAGE_KEY = 'rh_juz30_v2_state';
+      const QURAN_CACHE_KEY = 'rh_juz30_v2_quran_cache';
+      const IDB_NAME = 'rh_juz30_audio_db';
+      const IDB_STORE = 'ayahs';
+
+      function todayStr() {
+        const d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function addDays(dateStr, delta) {
+        const [y, m, d] = dateStr.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        dt.setDate(dt.getDate() + delta);
+        return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+      }
+      function clamp(val, min, max) {
+        const n = Number(val);
+        if (isNaN(n)) return min;
+        return Math.max(min, Math.min(max, n));
+      }
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function defaultState() {
+        return {
+          theme: 'klasik',
+          activeTab: 'ziyadah',
+          showTrans: true,
+          sfx: true,
+          surahIndex: 0,
+          ayahIndex: 0,
+          mCursor: 0,
+          mFilter: 'all',
+          mSurahFilter: 'all',
+          maskPct: 0,
+          tikrarTarget: 7,
+          tikrarCustomMode: false,
+          progress: {},
+          daily: {},
+          audio: { loop: false, autoNext: true, repeat: 1, rate: 1, offlineAuto: true },
+          timer: { endTs: null, remainSec: 600, running: false, durationMin: 10 },
+          targets: {
+            summary: { hafalan: 'Juz 30 (37 Surat)', harian: 5, mingguan: 35, murojaahHarian: 5 },
+            calendar: {}
+          },
+          rekapSection: 'hafalan',
+          rekapRange: 'mingguan',
+          evalDate: todayStr(),
+          targetMonth: todayStr().slice(0, 7),
+          targetSelectedDate: todayStr(),
+          targetFormTab: 'hafalan'
+        };
+      }
+
+      let state = loadState();
+      let quranData = loadQuranCache();
+      let revealedWords = new Set();
+      let quizRevealedWords = new Set();
+      let openPanels = { zTimer: false, zNav: false, zAudio: false, mTimer: false, mFilter: false, mAudio: false, targetEdit: false, zMask: false, mMask: false };
+      let resetConfirm = false;
+      let audioState = { playing: false, repeatLeft: 0, currentKey: null, source: '' };
+      let activeBlobUrl = null;
+      let cachedAudioKeys = new Set();
+      let cachedAudioCount = 0;
+      let lastFocusEl = null;
+      let sfxCtx = null;
+
+      let dlState = { running: false, cancel: false, controller: null, done: 0, total: TOTAL_JUZ30_AYAHS, failed: 0 };
+      let quiz = {
+        active: false, finished: false, mode: 'kata', scope: 'all', count: 5,
+        showKey: false, questions: [], idx: 0, checked: false, score: 0, wrongs: [], selectedOpt: null
+      };
+
+      function normalizeState(raw) {
+        const def = defaultState();
+        const merged = {
+          ...def,
+          ...(raw || {}),
+          audio: { ...def.audio, ...(raw?.audio || {}) },
+          timer: { ...def.timer, ...(raw?.timer || {}) },
+          targets: {
+            summary: { ...def.targets.summary, ...(raw?.targets?.summary || {}) },
+            calendar: raw?.targets?.calendar || {}
+          },
+          progress: raw?.progress || {},
+          daily: raw?.daily || {}
+        };
+        merged.surahIndex = clamp(merged.surahIndex, 0, SURAHS_META.length - 1);
+        const sMeta = SURAHS_META[merged.surahIndex] || SURAHS_META[0];
+        merged.ayahIndex = clamp(merged.ayahIndex, 0, Math.max(0, sMeta.count - 1));
+        merged.mCursor = Math.max(0, Number(merged.mCursor) || 0);
+        merged.tikrarTarget = clamp(merged.tikrarTarget, 1, 200);
+        return merged;
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? normalizeState(JSON.parse(raw)) : defaultState();
+        } catch (e) { return defaultState(); }
+      }
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch (e) { showToast('Penyimpanan lokal penuh'); }
+      }
+      function loadQuranCache() {
+        try {
+          const raw = localStorage.getItem(QURAN_CACHE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) { return {}; }
+      }
+      function saveQuranCache() {
+        try { localStorage.setItem(QURAN_CACHE_KEY, JSON.stringify(quranData)); }
+        catch (e) {}
+      }
+
+      function getSurahMeta(idx) {
+        state.surahIndex = clamp(idx, 0, SURAHS_META.length - 1);
+        return SURAHS_META[state.surahIndex];
+      }
+      function getSurahAyahs(surahNum) {
+        if (quranData[surahNum] && quranData[surahNum].length) return quranData[surahNum];
+        if (LOCAL_FALLBACK[surahNum]) return LOCAL_FALLBACK[surahNum];
+        const meta = SURAHS_META.find(s => s.num === surahNum) || SURAHS_META[0];
+        return Array.from({ length: meta.count }, (_, i) => ({
+          n: i + 1,
+          ar: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
+          tr: `Ayat ${i + 1} ${meta.name} (klik ⚙ → Muat Ulang API untuk sinkronisasi penuh).`,
+          audio: ''
+        }));
+      }
+      function getAyahKey(surahNum, ayahNum) { return `${surahNum}:${ayahNum}`; }
+      function getProgress(key) {
+        if (!state.progress[key]) state.progress[key] = { memorized: false, mutqin: false, tikrar: 0, note: '' };
+        return state.progress[key];
+      }
+      function getDaily(dateStr) {
+        if (!state.daily[dateStr]) state.daily[dateStr] = { tikrar: 0, murojaah: 0, minutes: 0, hafal: 0 };
+        return state.daily[dateStr];
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function copyTextSafe(text, okMsg) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(okMsg);
+        } catch (e) { showToast('Gagal menyalin teks'); }
+      }
+
+      function playSfx(ok) {
+        if (!state.sfx) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          if (!sfxCtx) sfxCtx = new AudioCtx();
+          if (sfxCtx.state === 'suspended') sfxCtx.resume().catch(() => {});
+          const osc = sfxCtx.createOscillator();
+          const gain = sfxCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = ok ? 587.33 : 220;
+          gain.gain.value = 0.08;
+          osc.connect(gain); gain.connect(sfxCtx.destination);
+          osc.start();
+          osc.stop(sfxCtx.currentTime + 0.14);
+        } catch (e) {}
+      }
+
+      /* ===== IndexedDB Audio ===== */
+      function openIDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('No IDB'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+      async function idbGetAudio(key) {
+        try {
+          const db = await openIDB();
+          return await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(key);
+            req.onsuccess = () => res(req.result || null);
+            req.onerror = () => rej(req.error);
+          });
+        } catch (e) { return null; }
+      }
+      async function idbPutAudio(key, blob) {
+        try {
+          const db = await openIDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(blob, key);
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+          cachedAudioKeys.add(key);
+          cachedAudioCount = cachedAudioKeys.size;
+          updateOfflineUI();
+        } catch (e) {}
+      }
+      async function idbClearAudio() {
+        try {
+          const db = await openIDB();
+          await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).clear();
+            tx.oncomplete = () => res();
+            tx.onerror = () => rej(tx.error);
+          });
+          cachedAudioKeys.clear();
+          cachedAudioCount = 0;
+          updateOfflineUI();
+          showToast('Cache audio dibersihkan');
+          renderActiveTab();
+        } catch (e) { showToast('Gagal membersihkan cache'); }
+      }
+      async function refreshAudioCacheKeys() {
+        try {
+          const db = await openIDB();
+          const keys = await new Promise((res, rej) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).getAllKeys();
+            req.onsuccess = () => res(req.result || []);
+            req.onerror = () => rej(req.error);
+          });
+          cachedAudioKeys = new Set(keys.map(String));
+          cachedAudioCount = cachedAudioKeys.size;
+        } catch (e) {
+          cachedAudioKeys = new Set();
+          cachedAudioCount = 0;
+        }
+        updateOfflineUI();
+      }
+      function getSurahOfflineCount(surahNum) {
+        const prefix = surahNum + ':';
+        let c = 0;
+        cachedAudioKeys.forEach(k => { if (k.startsWith(prefix)) c++; });
+        return c;
+      }
+      function updateOfflineUI() {
+        const pct = Math.min(100, Math.round((cachedAudioCount / TOTAL_JUZ30_AYAHS) * 100));
+        const badge = document.getElementById('drawer-offline-badge');
+        const bar = document.getElementById('drawer-offline-bar');
+        const status = document.getElementById('drawer-offline-status');
+        const btnAll = document.getElementById('opt-download-all');
+        const btnCancel = document.getElementById('opt-cancel-download');
+        if (badge) badge.textContent = `${cachedAudioCount} / ${TOTAL_JUZ30_AYAHS} ayat`;
+        if (bar) bar.style.width = `${dlState.running ? Math.round((dlState.done / Math.max(1, dlState.total)) * 100) : pct}%`;
+        if (btnAll) btnAll.disabled = dlState.running;
+        if (btnCancel) btnCancel.disabled = !dlState.running;
+        if (status) {
+          if (dlState.running) {
+            status.classList.remove('hidden');
+            status.textContent = `Mengunduh: ${dlState.done} / ${dlState.total} ayat` + (dlState.failed ? ` (${dlState.failed} gagal)` : '');
+          } else status.classList.add('hidden');
+        }
+      }
+
+      function getGlobalAyahNumber(surahNum, ayahNum) {
+        let offset = 0;
+        for (const s of SURAHS_META) {
+          if (s.num === surahNum) return offset + ayahNum;
+          offset += s.count;
+        }
+        return ayahNum;
+      }
+      function getAudioCandidates(surahNum, ayahNum) {
+        const list = getSurahAyahs(surahNum);
+        const ayah = list.find(a => a.n === ayahNum);
+        const urls = [];
+        if (ayah?.audio) urls.push(ayah.audio);
+        const globalNum = 5664 + getGlobalAyahNumber(surahNum, ayahNum);
+        urls.push(`https://cdn.islamic.network/quran/audio/128/ar.alafasy/${globalNum}.mp3`);
+        return [...new Set(urls)];
+      }
+
+      async function syncQuranAPI(force = false) {
+        const statusEl = document.getElementById('api-status');
+        if (!force && Object.keys(quranData).length >= 37) {
+          if (statusEl) statusEl.textContent = 'Offline siap • 37 Surat Rasm Utsmani';
+          return true;
+        }
+        if (statusEl) statusEl.textContent = 'Menyinkronkan alquran.cloud...';
+        try {
+          const [arRes, idRes, auRes] = await Promise.all([
+            fetch('https://api.alquran.cloud/v1/juz/30/quran-uthmani'),
+            fetch('https://api.alquran.cloud/v1/juz/30/id.indonesian'),
+            fetch('https://api.alquran.cloud/v1/juz/30/ar.alafasy')
+          ]);
+          const [arJson, idJson, auJson] = await Promise.all([arRes.json(), idRes.json(), auRes.json()]);
+          if (arJson.code !== 200 || idJson.code !== 200) throw new Error('API error');
+          const arAyahs = arJson.data.ayahs || [];
+          const idAyahs = idJson.data.ayahs || [];
+          const auAyahs = (auJson.code === 200 ? auJson.data.ayahs : []) || [];
+          const grouped = {};
+          arAyahs.forEach((a, i) => {
+            const sNum = a.surah.number;
+            if (!grouped[sNum]) grouped[sNum] = [];
+            grouped[sNum].push({
+              n: a.numberInSurah,
+              ar: a.text,
+              tr: idAyahs[i]?.text || '',
+              audio: auAyahs[i]?.audio || ''
+            });
+          });
+          quranData = grouped;
+          saveQuranCache();
+          if (statusEl) statusEl.textContent = 'Tersinkron • 37 Surat Rasm Utsmani';
+          if (force) showToast('Data 37 Surat Juz 30 berhasil disinkronkan!');
+          renderActiveTab();
+          return true;
+        } catch (e) {
+          if (statusEl) statusEl.textContent = 'Mode Lokal (Offline siap)';
+          if (force) showToast('Gagal terhubung ke API. Mode lokal tetap berjalan.');
+          return false;
+        }
+      }
+
+      const audioEl = document.getElementById('quran-audio');
+      function revokeActiveBlob() {
+        if (activeBlobUrl) {
+          try { URL.revokeObjectURL(activeBlobUrl); } catch (e) {}
+          activeBlobUrl = null;
+        }
+      }
+      function stopAudio() {
+        audioEl.pause();
+        audioState.playing = false;
+        audioState.source = '';
+        revokeActiveBlob();
+      }
+      audioEl.addEventListener('ended', () => {
+        if (state.audio.repeat > 1 && audioState.repeatLeft > 1) {
+          audioState.repeatLeft--; audioEl.currentTime = 0; audioEl.play().catch(() => {}); return;
+        }
+        if (state.audio.loop) {
+          audioState.repeatLeft = state.audio.repeat; audioEl.currentTime = 0; audioEl.play().catch(() => {}); return;
+        }
+        if (state.audio.autoNext) {
+          if (state.activeTab === 'ziyadah') stepZiyadah(1, true);
+          else if (state.activeTab === 'murojaah') stepMurojaah(1, true);
+          return;
+        }
+        stopAudio(); renderActiveTab();
+      });
+      audioEl.addEventListener('error', () => {
+        audioState.playing = false; revokeActiveBlob();
+        showToast('Audio gagal diputar. Cek koneksi atau unduh paket offline.');
+        renderActiveTab();
+      });
+
+      async function playAyahAudio(surahNum, ayahNum) {
+        const key = getAyahKey(surahNum, ayahNum);
+        if (audioState.playing && audioState.currentKey === key) {
+          stopAudio(); renderActiveTab(); return;
+        }
+        revokeActiveBlob();
+        audioEl.playbackRate = Number(state.audio.rate) || 1;
+        audioState.repeatLeft = Number(state.audio.repeat) || 1;
+        audioState.currentKey = key;
+
+        const cached = await idbGetAudio(key);
+        if (cached) {
+          activeBlobUrl = URL.createObjectURL(cached);
+          audioEl.src = activeBlobUrl;
+          audioState.source = 'Offline (IDB)';
+        } else {
+          const candidates = getAudioCandidates(surahNum, ayahNum);
+          audioEl.src = candidates[0] || '';
+          audioState.source = 'Streaming';
+          if (state.audio.offlineAuto && candidates[0]) {
+            fetch(candidates[0]).then(r => r.ok ? r.blob() : null).then(b => b && idbPutAudio(key, b)).catch(() => {});
+          }
+        }
+        try {
+          await audioEl.play(); audioState.playing = true;
+        } catch (e) {
+          const fallbackUrl = getAudioCandidates(surahNum, ayahNum)[1];
+          if (!cached && fallbackUrl && audioEl.src !== fallbackUrl) {
+            try {
+              audioEl.src = fallbackUrl; await audioEl.play();
+              audioState.playing = true; audioState.source = 'Fallback CDN';
+              renderActiveTab(); return;
+            } catch (e2) {}
+          }
+          audioState.playing = false; revokeActiveBlob();
+          showToast('Audio belum tersedia di perangkat ini.');
+        }
+        renderActiveTab();
+      }
+
+      async function fetchWithRetry(url, signal) {
+        try {
+          const r = await fetch(url, { signal });
+          if (r.ok) return await r.blob();
+        } catch (e) { if (e.name === 'AbortError') throw e; }
+        await new Promise(r => setTimeout(r, 400));
+        const r2 = await fetch(url, { signal });
+        if (!r2.ok) throw new Error('HTTP ' + r2.status);
+        return await r2.blob();
+      }
+      async function downloadSurahAudio(surahNum) {
+        if (dlState.running) { showToast('Unduhan lain sedang berjalan...'); return; }
+        const list = getSurahAyahs(surahNum); let ok = 0;
+        showToast(`Mengunduh ${list.length} ayat...`);
+        for (const a of list) {
+          const key = getAyahKey(surahNum, a.n);
+          if (cachedAudioKeys.has(key)) continue;
+          for (const u of getAudioCandidates(surahNum, a.n)) {
+            try { const blob = await fetchWithRetry(u); await idbPutAudio(key, blob); ok++; break; } catch (e) {}
+          }
+        }
+        showToast(`Selesai! ${ok} audio baru tersimpan offline.`);
+        renderActiveTab();
+      }
+      function cancelAllDownloads() {
+        if (!dlState.running) return;
+        dlState.cancel = true;
+        if (dlState.controller) { try { dlState.controller.abort(); } catch (e) {} }
+        showToast('Membatalkan unduhan...');
+      }
+      async function downloadAllJuz30Audio() {
+        if (dlState.running) return;
+        if (Object.keys(quranData).length < 37) await syncQuranAPI(false);
+        const queue = [];
+        for (const s of SURAHS_META) {
+          for (const a of getSurahAyahs(s.num)) {
+            queue.push({ key: getAyahKey(s.num, a.n), urls: getAudioCandidates(s.num, a.n) });
+          }
+        }
+        dlState = { running: true, cancel: false, controller: new AbortController(), done: 0, total: queue.length, failed: 0 };
+        updateOfflineUI(); renderActiveTab();
+        const CONCURRENCY = 3; let idx = 0;
+        async function worker() {
+          while (!dlState.cancel) {
+            const curIdx = idx++;
+            if (curIdx >= queue.length) break;
+            const item = queue[curIdx];
+            if (cachedAudioKeys.has(item.key)) { dlState.done++; updateOfflineUI(); continue; }
+            let saved = false;
+            for (const u of item.urls) {
+              try { const blob = await fetchWithRetry(u, dlState.controller.signal); await idbPutAudio(item.key, blob); saved = true; break; }
+              catch (err) { if (err.name === 'AbortError' || dlState.cancel) break; }
+            }
+            if (!saved && !dlState.cancel) dlState.failed++;
+            dlState.done++; updateOfflineUI();
+          }
+        }
+        await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+        const wasCanceled = dlState.cancel; const failedCount = dlState.failed;
+        dlState.running = false; dlState.cancel = false; dlState.controller = null;
+        updateOfflineUI(); renderActiveTab();
+        if (wasCanceled) showToast(`Unduhan dibatalkan (${cachedAudioCount}/${TOTAL_JUZ30_AYAHS}).`);
+        else showToast(`Paket offline selesai! ${cachedAudioCount}/${TOTAL_JUZ30_AYAHS}` + (failedCount ? `, ${failedCount} gagal.` : '.'));
+      }
+
+      /* ===== Timer ===== */
+      let timerInterval = null;
+      function getRemainingSec() {
+        if (state.timer.running && state.timer.endTs) {
+          const left = Math.max(0, Math.floor((state.timer.endTs - Date.now()) / 1000));
+          if (left === 0) {
+            state.timer.running = false; state.timer.endTs = null; state.timer.remainSec = 0;
+            saveState(); showToast('⏰ Waktu sesi selesai!'); playSfx(true); renderActiveTab();
+          }
+          return left;
+        }
+        return clamp(state.timer.remainSec, 0, 36000);
+      }
+      function fmtTime(sec) {
+        return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
+      }
+      function startTimerLoop() {
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+          if (!state.timer.running) return;
+          const txt = fmtTime(getRemainingSec());
+          document.querySelectorAll('.timer-display').forEach(el => { el.textContent = txt; });
+        }, 1000);
+      }
+
+      /* ===== TOGGLE INTIP KATA (BUKA -> TUTUP LAGI) ===== */
+      function renderMaskedArabic(text, key, isQuiz = false) {
+        const words = (text || '').trim().split(/\s+/).filter(Boolean);
+        const pct = isQuiz ? (state.maskPct > 0 ? state.maskPct : 50) : clamp(state.maskPct, 0, 100);
+        if (pct === 0) return escapeHtml(text);
+        const hideCount = Math.ceil((words.length * pct) / 100);
+        const seed = key.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
+        const idxs = words.map((_, i) => i);
+        for (let i = idxs.length - 1; i > 0; i--) {
+          const j = (seed + i * 7) % (i + 1);
+          [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+        }
+        const hiddenSet = new Set(pct === 100 ? idxs : idxs.slice(0, hideCount));
+        const revSet = isQuiz ? quizRevealedWords : revealedWords;
+        const actionName = isQuiz ? 'toggle-word-quiz' : 'toggle-word';
+
+        return words.map((w, i) => {
+          if (!hiddenSet.has(i)) return `<span class="word-token">${escapeHtml(w)}</span>`;
+          const isRevealed = revSet.has(i);
+          if (!isRevealed) {
+            return `<span class="word-token masked" data-action="${actionName}" data-widx="${i}" title="Ketuk untuk intip">•••</span>`;
+          }
+          return `<span class="word-token revealed" data-action="${actionName}" data-widx="${i}" title="Ketuk lagi untuk tutup">${escapeHtml(w)}</span>`;
+        }).join(' ');
+      }
+
+      /* ===== Target Check Helper ===== */
+      function isHafalanTargetAchieved(targetObj) {
+        if (!targetObj) return false;
+        if (targetObj.mode === 'single') {
+          const sNum = Number(targetObj.s1);
+          const meta = SURAHS_META.find(s => s.num === sNum);
+          if (!meta) return false;
+          const a1 = clamp(targetObj.a1 || 1, 1, meta.count);
+          const a2 = clamp(targetObj.a2 || meta.count, a1, meta.count);
+          for (let a = a1; a <= a2; a++) if (!state.progress[getAyahKey(sNum, a)]?.memorized) return false;
+          return true;
+        }
+        const start = Math.min(Number(targetObj.s1), Number(targetObj.s2));
+        const end = Math.max(Number(targetObj.s1), Number(targetObj.s2));
+        for (let sNum = start; sNum <= end; sNum++) {
+          const meta = SURAHS_META.find(s => s.num === sNum);
+          if (!meta) continue;
+          for (let a = 1; a <= meta.count; a++) if (!state.progress[getAyahKey(sNum, a)]?.memorized) return false;
+        }
+        return true;
+      }
+
+      function isMurojaahTargetAchieved(dateStr) {
+        const d = state.daily[dateStr];
+        const target = state.targets.summary.murojaahHarian || 5;
+        return (d?.murojaah || 0) >= target;
+      }
+
+      function getTargetBannerText(type) {
+        const ds = todayStr();
+        const cal = state.targets.calendar[ds]?.[type];
+        if (cal) {
+          const s1 = SURAHS_META.find(s => s.num == cal.s1)?.name || '';
+          if (cal.mode === 'single') return `${s1} ayat ${cal.a1}-${cal.a2}`;
+          const s2 = SURAHS_META.find(s => s.num == cal.s2)?.name || '';
+          return `${s1} – ${s2}`;
+        }
+        if (type === 'hafalan') return `${state.targets.summary.harian} ayat/hari`;
+        return `${state.targets.summary.murojaahHarian || 5}x muroja'ah/hari`;
+      }
+
+      /* ===== Navigasi Ziyadah & Murojaah ===== */
+      function stepZiyadah(delta, autoPlay = false) {
+        const meta = getSurahMeta(state.surahIndex);
+        const list = getSurahAyahs(meta.num);
+        let next = state.ayahIndex + delta;
+        if (next >= list.length) {
+          if (state.surahIndex < SURAHS_META.length - 1) { state.surahIndex++; state.ayahIndex = 0; }
+          else state.ayahIndex = list.length - 1;
+        } else if (next < 0) {
+          if (state.surahIndex > 0) {
+            state.surahIndex--;
+            state.ayahIndex = getSurahAyahs(SURAHS_META[state.surahIndex].num).length - 1;
+          } else state.ayahIndex = 0;
+        } else state.ayahIndex = next;
+        revealedWords.clear(); saveState(); renderZiyadah();
+        if (autoPlay) {
+          const m2 = getSurahMeta(state.surahIndex);
+          playAyahAudio(m2.num, getSurahAyahs(m2.num)[state.ayahIndex].n);
+        }
+      }
+
+      function getMurojaahList() {
+        const items = [];
+        for (const meta of SURAHS_META) {
+          if (state.mSurahFilter !== 'all' && String(meta.num) !== String(state.mSurahFilter)) continue;
+          for (const a of getSurahAyahs(meta.num)) {
+            const key = getAyahKey(meta.num, a.n);
+            const p = state.progress[key] || { memorized: false, mutqin: false, tikrar: 0, note: '' };
+            if (state.mFilter === 'memorized' && !p.memorized) continue;
+            if (state.mFilter === 'mutqin' && !p.mutqin) continue;
+            if (state.mFilter === 'unmemorized' && p.memorized) continue;
+            if (state.mFilter === 'noted' && !(p.note && p.note.trim())) continue;
+            items.push({ meta, ayah: a, key, p });
+          }
+        }
+        return items;
+      }
+      function stepMurojaah(delta, autoPlay = false) {
+        const list = getMurojaahList();
+        if (!list.length) return;
+        state.mCursor = clamp(state.mCursor + delta, 0, list.length - 1);
+        revealedWords.clear(); saveState(); renderMurojaah();
+        if (autoPlay) {
+          const item = list[state.mCursor];
+          playAyahAudio(item.meta.num, item.ayah.n);
+        }
+      }
+
+      /* ===== Shared Panel HTML ===== */
+      function renderTimerPanelHTML() {
+        const sec = getRemainingSec();
+        return `
+          <div class="panel">
+            <div class="flex-between mb-2">
+              <strong class="small">⏱ Timer Sesi</strong>
+              <span class="badge badge-ok timer-display" style="font-size:0.95rem">${fmtTime(sec)}</span>
+            </div>
+            <div class="chip-row mb-2">
+              <button type="button" class="chip" data-action="timer-preset" data-min="5">5m</button>
+              <button type="button" class="chip" data-action="timer-preset" data-min="10">10m</button>
+              <button type="button" class="chip" data-action="timer-preset" data-min="15">15m</button>
+              <input type="number" min="1" max="120" class="input" style="width:70px;min-height:30px;padding:3px 6px" id="custom-timer-min" value="${state.timer.durationMin}" aria-label="Menit">
+              <button type="button" class="btn btn-sm" data-action="timer-set-custom">Set</button>
+            </div>
+            <div class="flex flex-wrap">
+              <button type="button" class="btn btn-primary btn-sm" data-action="timer-toggle">${state.timer.running ? '⏸ Jeda' : '▶ Mulai'}</button>
+              <button type="button" class="btn btn-sm" data-action="timer-reset">↺ Reset</button>
+              <button type="button" class="btn btn-soft btn-sm" data-action="timer-save">💾 Simpan</button>
+            </div>
+          </div>`;
+      }
+
+      function renderAudioPanelHTML(surahNum) {
+        const meta = SURAHS_META.find(s => s.num === surahNum) || SURAHS_META[0];
+        const surahCached = getSurahOfflineCount(surahNum);
+        const dlPct = dlState.running ? Math.round((dlState.done / Math.max(1, dlState.total)) * 100) : Math.round((cachedAudioCount / TOTAL_JUZ30_AYAHS) * 100);
+        return `
+          <div class="panel">
+            <div class="flex-between mb-2">
+              <strong class="small">⚙ Pengaturan Audio</strong>
+              <span class="badge badge-ok">${surahCached}/${meta.count} ayat offline</span>
+            </div>
+            <div class="grid grid-2 mb-2">
+              <button type="button" class="btn btn-sm ${state.audio.loop ? 'btn-primary' : ''}" data-action="audio-toggle-loop">🔁 Loop: ${state.audio.loop ? 'On' : 'Off'}</button>
+              <button type="button" class="btn btn-sm ${state.audio.autoNext ? 'btn-primary' : ''}" data-action="audio-toggle-autonext">⏭ Auto-Next: ${state.audio.autoNext ? 'On' : 'Off'}</button>
+            </div>
+            <div class="grid grid-2 mb-2">
+              <div>
+                <label class="field-label">Repeat</label>
+                <select class="select" data-action="audio-repeat">
+                  ${[1,2,3,5,7,10].map(v => `<option value="${v}" ${state.audio.repeat == v ? 'selected' : ''}>${v === 1 ? '1x' : v + 'x'}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="field-label">Kecepatan</label>
+                <select class="select" data-action="audio-rate">
+                  ${[0.75,1,1.25,1.5].map(v => `<option value="${v}" ${state.audio.rate == v ? 'selected' : ''}>${v}x</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div class="progress-bar thin mb-2"><div class="progress-fill" style="width:${dlPct}%"></div></div>
+            <div class="grid grid-2">
+              <button type="button" class="btn btn-soft btn-sm" data-action="audio-download-surah" data-surah="${surahNum}" ${dlState.running ? 'disabled' : ''}>⬇ Unduh Surat</button>
+              <button type="button" class="btn btn-primary btn-sm" data-action="audio-download-all" ${dlState.running ? 'disabled' : ''}>⬇ Unduh Juz 30</button>
+            </div>
+          </div>`;
+      }
+
+      /* ===== TAB 1: ZIYADAH ===== */
+      function renderZiyadah() {
+        const container = document.getElementById('tab-ziyadah');
+        const meta = getSurahMeta(state.surahIndex);
+        const list = getSurahAyahs(meta.num);
+        state.ayahIndex = clamp(state.ayahIndex, 0, Math.max(0, list.length - 1));
+        const ayah = list[state.ayahIndex] || list[0];
+        const key = getAyahKey(meta.num, ayah.n);
+        const p = getProgress(key);
+        const pctSurah = Math.round((list.filter(a => state.progress[getAyahKey(meta.num, a.n)]?.memorized).length / list.length) * 100) || 0;
+        const isPlayingThis = audioState.playing && audioState.currentKey === key;
+
+        container.innerHTML = `
+          <div class="target-banner">
+            <span>🎯 <strong>Target Ziyadah:</strong> ${escapeHtml(getTargetBannerText('hafalan'))}</span>
+            <span class="badge badge-ok">Hari ini: ${getDaily(todayStr()).hafal || 0} ayat</span>
+          </div>
+          <div class="card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <button type="button" class="tb-btn ${openPanels.zTimer ? 'active' : ''}" data-action="toggle-panel" data-panel="zTimer">⏱ <span class="timer-display">${fmtTime(getRemainingSec())}</span></button>
+                <button type="button" class="tb-btn ${openPanels.zNav ? 'active' : ''}" data-action="toggle-panel" data-panel="zNav">🧭 Surat</button>
+                <button type="button" class="tb-btn ${openPanels.zMask ? 'active' : ''}" data-action="toggle-panel" data-panel="zMask">👁 ${state.maskPct}%</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="tb-btn ${isPlayingThis ? 'active' : ''}" data-action="play-audio" data-surah="${meta.num}" data-ayah="${ayah.n}">${isPlayingThis ? '⏸' : '▶'}</button>
+                <button type="button" class="tb-btn ${openPanels.zAudio ? 'active' : ''}" data-action="toggle-panel" data-panel="zAudio">⚙</button>
+              </div>
+            </div>
+
+            ${openPanels.zTimer ? renderTimerPanelHTML() : ''}
+            ${openPanels.zAudio ? renderAudioPanelHTML(meta.num) : ''}
+            ${openPanels.zNav ? `
+              <div class="panel">
+                <div class="grid grid-2 mb-2">
+                  <select class="select" data-action="z-select-surah">
+                    ${SURAHS_META.map((s, i) => `<option value="${i}" ${i === state.surahIndex ? 'selected' : ''}>${s.num}. ${s.name}</option>`).join('')}
+                  </select>
+                  <select class="select" data-action="z-select-ayah">
+                    ${list.map((a, i) => `<option value="${i}" ${i === state.ayahIndex ? 'selected' : ''}>Ayat ${a.n}</option>`).join('')}
+                  </select>
+                </div>
+                <button type="button" class="btn btn-sm btn-block" data-action="toggle-trans">Terjemahan: ${state.showTrans ? 'Tampil' : 'Sembunyi'}</button>
+              </div>` : ''}
+            ${openPanels.zMask ? `
+              <div class="panel">
+                <div class="flex-between mb-2">
+                  <span class="xs bold muted">Tutup Kata (ketuk kata untuk buka/tutup)</span>
+                  ${revealedWords.size > 0 ? `<button type="button" class="btn btn-sm" data-action="reset-reveal">Reset Intip</button>` : ''}
+                </div>
+                <div class="chip-row">
+                  ${[0,30,50,60,70,100].map(pct => `<button type="button" class="chip ${state.maskPct === pct ? 'active' : ''}" data-action="set-mask" data-pct="${pct}">${pct}%</button>`).join('')}
+                </div>
+              </div>` : ''}
+
+            <div class="flex-between mt-3">
+              <div>
+                <h2 style="font-size:1.05rem">${meta.num}. ${meta.name} <span class="muted small">(${meta.ar})</span></h2>
+                <p class="xs muted">Ayat ${ayah.n}/${list.length} • Progress ${pctSurah}%</p>
+              </div>
+              <div class="flex">
+                <button type="button" class="btn btn-sm ${p.memorized ? 'btn-soft' : ''}" data-action="toggle-mem" data-key="${key}">
+                  ${p.memorized ? '✓ Hafal' : '○ Hafal'}
+                </button>
+                <button type="button" class="btn btn-sm ${p.mutqin ? 'btn-primary' : ''}" data-action="toggle-mutqin" data-key="${key}">
+                  ${p.mutqin ? '★ Mutqin' : '☆ Mutqin'}
+                </button>
+              </div>
+            </div>
+            <div class="progress-bar mt-2"><div class="progress-fill" style="width:${pctSurah}%"></div></div>
+
+            <div class="ayah-box">
+              <div class="arabic">
+                ${renderMaskedArabic(ayah.ar, key, false)}
+                <span class="ayah-num">${ayah.n}</span>
+              </div>
+              ${state.showTrans ? `<div class="translation">${escapeHtml(ayah.tr || '')}</div>` : ''}
+            </div>
+
+            ${state.maskPct > 0 && revealedWords.size > 0 ? `
+              <div style="text-align:right;margin-bottom:8px">
+                <button type="button" class="btn btn-sm" data-action="reset-reveal">↺ Reset Intip (${revealedWords.size})</button>
+              </div>` : ''}
+
+            <div class="tikrar-row">
+              <div>
+                <div class="xs bold muted">Tikrar Ayat</div>
+                <div class="bold" style="font-size:1.05rem">${p.tikrar} / ${state.tikrarTarget}x</div>
+              </div>
+              <div class="flex">
+                <button type="button" class="btn btn-sm" data-action="tikrar-add" data-key="${key}" data-delta="-1">-1</button>
+                <button type="button" class="btn btn-primary btn-sm" data-action="tikrar-add" data-key="${key}" data-delta="1">+1</button>
+                <button type="button" class="btn btn-sm" data-action="tikrar-reset" data-key="${key}">↺</button>
+              </div>
+            </div>
+
+            <div class="flex-between mt-3">
+              <button type="button" class="btn" data-action="z-prev">← Prev</button>
+              <button type="button" class="btn btn-primary" data-action="z-next">Next →</button>
+            </div>
+          </div>`;
+      }
+
+      /* ===== TAB 2: MUROJA'AH ===== */
+      function renderMurojaah() {
+        const container = document.getElementById('tab-murojaah');
+        const list = getMurojaahList();
+        state.mCursor = clamp(state.mCursor, 0, Math.max(0, list.length - 1));
+        const current = list[state.mCursor];
+
+        const banner = `
+          <div class="target-banner murojaah">
+            <span>🔁 <strong>Target Muroja'ah:</strong> ${escapeHtml(getTargetBannerText('murojaah'))}</span>
+            <span class="badge badge-warn">Hari ini: ${getDaily(todayStr()).murojaah || 0}x</span>
+          </div>`;
+
+        if (!current) {
+          container.innerHTML = `${banner}
+            <div class="card">
+              <div class="panel">
+                <div class="grid grid-2">
+                  <select class="select" data-action="m-filter-status">
+                    <option value="all" ${state.mFilter === 'all' ? 'selected' : ''}>Semua Ayat</option>
+                    <option value="memorized" ${state.mFilter === 'memorized' ? 'selected' : ''}>Hanya Hafal</option>
+                    <option value="mutqin" ${state.mFilter === 'mutqin' ? 'selected' : ''}>Hanya Mutqin</option>
+                    <option value="unmemorized" ${state.mFilter === 'unmemorized' ? 'selected' : ''}>Belum Hafal</option>
+                    <option value="noted" ${state.mFilter === 'noted' ? 'selected' : ''}>Ada Catatan</option>
+                  </select>
+                  <select class="select" data-action="m-filter-surah">
+                    <option value="all">Semua Surat (37)</option>
+                    ${SURAHS_META.map(s => `<option value="${s.num}" ${String(state.mSurahFilter) === String(s.num) ? 'selected' : ''}>${s.num}. ${s.name}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <p class="small muted mt-3" style="text-align:center">Tidak ada ayat yang cocok dengan filter ini.</p>
+            </div>`;
+          return;
+        }
+
+        const { meta, ayah, key, p } = current;
+        const isPlayingThis = audioState.playing && audioState.currentKey === key;
+
+        container.innerHTML = `${banner}
+          <div class="card">
+            <div class="toolbar-row">
+              <div class="toolbar-group">
+                <button type="button" class="tb-btn ${openPanels.mTimer ? 'active' : ''}" data-action="toggle-panel" data-panel="mTimer">⏱ <span class="timer-display">${fmtTime(getRemainingSec())}</span></button>
+                <button type="button" class="tb-btn ${openPanels.mFilter ? 'active' : ''}" data-action="toggle-panel" data-panel="mFilter">🔍 Filter</button>
+                <button type="button" class="tb-btn ${openPanels.mMask ? 'active' : ''}" data-action="toggle-panel" data-panel="mMask">👁 ${state.maskPct}%</button>
+              </div>
+              <div class="toolbar-group">
+                <button type="button" class="tb-btn ${isPlayingThis ? 'active' : ''}" data-action="play-audio" data-surah="${meta.num}" data-ayah="${ayah.n}">${isPlayingThis ? '⏸' : '▶'}</button>
+                <button type="button" class="tb-btn ${openPanels.mAudio ? 'active' : ''}" data-action="toggle-panel" data-panel="mAudio">⚙</button>
+              </div>
+            </div>
+
+            ${openPanels.mTimer ? renderTimerPanelHTML() : ''}
+            ${openPanels.mAudio ? renderAudioPanelHTML(meta.num) : ''}
+            ${openPanels.mFilter ? `
+              <div class="panel">
+                <div class="grid grid-2">
+                  <select class="select" data-action="m-filter-status">
+                    <option value="all" ${state.mFilter === 'all' ? 'selected' : ''}>Semua Ayat</option>
+                    <option value="memorized" ${state.mFilter === 'memorized' ? 'selected' : ''}>Hanya Hafal</option>
+                    <option value="mutqin" ${state.mFilter === 'mutqin' ? 'selected' : ''}>Hanya Mutqin</option>
+                    <option value="unmemorized" ${state.mFilter === 'unmemorized' ? 'selected' : ''}>Belum Hafal</option>
+                    <option value="noted" ${state.mFilter === 'noted' ? 'selected' : ''}>Ada Catatan</option>
+                  </select>
+                  <select class="select" data-action="m-filter-surah">
+                    <option value="all">Semua Surat (37)</option>
+                    ${SURAHS_META.map(s => `<option value="${s.num}" ${String(state.mSurahFilter) === String(s.num) ? 'selected' : ''}>${s.num}. ${s.name}</option>`).join('')}
+                  </select>
+                </div>
+              </div>` : ''}
+            ${openPanels.mMask ? `
+              <div class="panel">
+                <div class="flex-between mb-2">
+                  <span class="xs bold muted">Tutup Kata (ketuk kata untuk buka/tutup)</span>
+                  ${revealedWords.size > 0 ? `<button type="button" class="btn btn-sm" data-action="reset-reveal">Reset Intip</button>` : ''}
+                </div>
+                <div class="chip-row">
+                  ${[0,30,50,60,70,100].map(pct => `<button type="button" class="chip ${state.maskPct === pct ? 'active' : ''}" data-action="set-mask" data-pct="${pct}">${pct}%</button>`).join('')}
+                </div>
+              </div>` : ''}
+
+            <div class="flex-between mt-3">
+              <div>
+                <h2 style="font-size:1.05rem">${meta.num}. ${meta.name} • Ayat ${ayah.n}</h2>
+                <p class="xs muted">#${state.mCursor + 1} dari ${list.length} ayat</p>
+              </div>
+              <div class="flex">
+                <button type="button" class="btn btn-sm ${p.memorized ? 'btn-soft' : ''}" data-action="toggle-mem" data-key="${key}">
+                  ${p.memorized ? '✓ Hafal' : '○ Hafal'}
+                </button>
+                <button type="button" class="btn btn-sm ${p.mutqin ? 'btn-primary' : ''}" data-action="toggle-mutqin" data-key="${key}">
+                  ${p.mutqin ? '★ Mutqin' : '☆ Mutqin'}
+                </button>
+              </div>
+            </div>
+
+            <div class="ayah-box">
+              <div class="arabic">
+                ${renderMaskedArabic(ayah.ar, key, false)}
+                <span class="ayah-num">${ayah.n}</span>
+              </div>
+              ${state.showTrans ? `<div class="translation">${escapeHtml(ayah.tr || '')}</div>` : ''}
+            </div>
+
+            ${state.maskPct > 0 && revealedWords.size > 0 ? `
+              <div style="text-align:right;margin-bottom:8px">
+                <button type="button" class="btn btn-sm" data-action="reset-reveal">↺ Reset Intip (${revealedWords.size})</button>
+              </div>` : ''}
+
+            <div class="flex-between">
+              <button type="button" class="btn" data-action="m-prev">← Prev</button>
+              <button type="button" class="btn btn-accent" data-action="m-count-up">+1 Muroja'ah</button>
+              <button type="button" class="btn" data-action="m-next">Next →</button>
+            </div>
+          </div>`;
+      }
+
+      /* ===== TAB 3: UJIAN ===== */
+      function buildQuizQuestions(fromWrong = false) {
+        quizRevealedWords.clear();
+        if (fromWrong && quiz.wrongs.length) {
+          quiz.questions = quiz.wrongs.map(w => ({ ...w }));
+          quiz.wrongs = []; quiz.idx = 0; quiz.score = 0; quiz.checked = false; quiz.finished = false; quiz.active = true; quiz.selectedOpt = null;
+          renderUjian(); return;
+        }
+        const pool = [];
+        let scopeSurahs = SURAHS_META;
+        if (quiz.scope !== 'all') {
+          const found = SURAHS_META.find(s => String(s.num) === String(quiz.scope));
+          scopeSurahs = found ? [found] : SURAHS_META;
+        }
+        for (const meta of scopeSurahs) {
+          const list = getSurahAyahs(meta.num);
+          list.forEach((a, i) => {
+            if (quiz.mode === 'lanjut' && i >= list.length - 1) return;
+            pool.push({ meta, ayah: a, nextAyah: list[i + 1] || null });
+          });
+        }
+        if (!pool.length) { showToast('Data ayat belum mencukupi'); return; }
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        quiz.questions = pool.slice(0, clamp(quiz.count, 1, pool.length)).map(item => {
+          let options = [];
+          if (quiz.mode === 'tebak') {
+            const wrongNames = SURAHS_META.filter(s => s.num !== item.meta.num).sort(() => Math.random() - 0.5).slice(0, 3).map(s => `${s.num}. ${s.name}`);
+            options = [`${item.meta.num}. ${item.meta.name}`, ...wrongNames].sort(() => Math.random() - 0.5);
+          }
+          return { ...item, options, answer: `${item.meta.num}. ${item.meta.name}` };
+        });
+        quiz.wrongs = []; quiz.idx = 0; quiz.score = 0; quiz.checked = false; quiz.finished = false; quiz.active = true; quiz.selectedOpt = null;
+        renderUjian();
+      }
+
+      function renderUjian() {
+        const container = document.getElementById('tab-ujian');
+        if (!quiz.active && !quiz.finished) {
+          container.innerHTML = `
+            <div class="card">
+              <h2 class="mb-2">📝 Ujian Hafalan</h2>
+              <p class="small muted mb-3">Pada <strong>Ujian Kata</strong>, ketuk kotak kata untuk mengintip lalu ketuk lagi untuk menutupnya kembali.</p>
+              <div class="mb-2">
+                <label class="field-label">Mode Ujian</label>
+                <div class="grid grid-3">
+                  <button type="button" class="btn btn-sm ${quiz.mode === 'kata' ? 'btn-primary' : ''}" data-action="q-mode" data-val="kata">Ujian Kata</button>
+                  <button type="button" class="btn btn-sm ${quiz.mode === 'lanjut' ? 'btn-primary' : ''}" data-action="q-mode" data-val="lanjut">Lanjut Ayat</button>
+                  <button type="button" class="btn btn-sm ${quiz.mode === 'tebak' ? 'btn-primary' : ''}" data-action="q-mode" data-val="tebak">Tebak Surat</button>
+                </div>
+              </div>
+              <div class="grid grid-2 mb-3">
+                <div>
+                  <label class="field-label">Cakupan</label>
+                  <select class="select" data-action="q-scope">
+                    <option value="all" ${quiz.scope === 'all' ? 'selected' : ''}>Seluruh Juz 30</option>
+                    ${SURAHS_META.map(s => `<option value="${s.num}" ${String(quiz.scope) === String(s.num) ? 'selected' : ''}>${s.num}. ${s.name}</option>`).join('')}
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label">Jumlah Soal</label>
+                  <select class="select" data-action="q-count">
+                    ${[5,10,15,20].map(n => `<option value="${n}" ${quiz.count == n ? 'selected' : ''}>${n} Soal</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" data-action="q-start">Mulai Ujian</button>
+            </div>`;
+          return;
+        }
+        if (quiz.finished) {
+          const pct = Math.round((quiz.score / Math.max(1, quiz.questions.length)) * 100);
+          container.innerHTML = `
+            <div class="card">
+              <div style="text-align:center;padding:12px 0">
+                <div class="xs muted bold">NILAI AKHIR</div>
+                <div style="font-size:2.4rem;font-weight:700;color:var(--primary)">${pct}%</div>
+                <p class="small muted">Benar ${quiz.score} dari ${quiz.questions.length} soal</p>
+              </div>
+              ${quiz.wrongs.length ? `
+                <div class="panel mb-3">
+                  <strong class="small">Ayat yang Salah (${quiz.wrongs.length}):</strong>
+                  <ul class="small mt-2" style="padding-left:18px;display:flex;flex-direction:column;gap:4px">
+                    ${quiz.wrongs.map(w => `<li>${w.meta.name} ayat ${w.ayah.n}</li>`).join('')}
+                  </ul>
+                </div>
+                <button type="button" class="btn btn-accent btn-block mb-2" data-action="q-retry-wrong">🔁 Ulangi Soal Salah</button>
+              ` : `<div class="panel mb-3" style="text-align:center"><strong class="small" style="color:var(--primary)">Masyallah! Semua benar!</strong></div>`}
+              <button type="button" class="btn btn-block" data-action="q-reset">Kembali</button>
+            </div>`;
+          return;
+        }
+        const q = quiz.questions[quiz.idx];
+        const isLast = quiz.idx >= quiz.questions.length - 1;
+        const quizMaskKey = getAyahKey(q.meta.num, q.ayah.n) + '_q';
+        const promptArab = quiz.mode === 'kata' ? renderMaskedArabic(q.ayah.ar, quizMaskKey, true) : escapeHtml(q.ayah.ar);
+
+        container.innerHTML = `
+          <div class="card">
+            <div class="flex-between mb-2">
+              <span class="badge">Soal ${quiz.idx + 1} / ${quiz.questions.length}</span>
+              <div class="flex">
+                ${quiz.mode === 'kata' && quizRevealedWords.size > 0 ? `<button type="button" class="btn btn-sm" data-action="q-reset-reveal">Reset Intip</button>` : ''}
+                <button type="button" class="btn btn-sm" data-action="q-reset">Keluar</button>
+              </div>
+            </div>
+            <div class="progress-bar mb-3"><div class="progress-fill" style="width:${((quiz.idx + 1) / quiz.questions.length) * 100}%"></div></div>
+            <p class="small muted bold mb-2">
+              ${quiz.mode === 'kata' ? 'Ketuk kata untuk mengintip, ketuk lagi untuk menutup kembali:' : quiz.mode === 'lanjut' ? 'Sebutkan ayat setelah ayat berikut:' : 'Ayat di bawah termasuk surat apa?'}
+            </p>
+            <div class="ayah-box">
+              <div class="arabic">${promptArab}</div>
+              ${quiz.mode !== 'tebak' ? `<div class="xs muted mt-2">${q.meta.name} • Ayat ${q.ayah.n}</div>` : ''}
+            </div>
+            ${quiz.mode === 'tebak' ? `
+              <div>
+                ${q.options.map(opt => {
+                  let cls = 'quiz-opt';
+                  if (quiz.checked) {
+                    if (opt === q.answer) cls += ' correct';
+                    else if (opt === quiz.selectedOpt) cls += ' wrong';
+                  }
+                  return `<button type="button" class="${cls}" data-action="q-pick" data-opt="${escapeHtml(opt)}" ${quiz.checked ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
+                }).join('')}
+                ${quiz.checked ? `<button type="button" class="btn btn-primary btn-block mt-2" data-action="q-next">${isLast ? 'Lihat Hasil' : 'Soal Berikutnya →'}</button>` : ''}
+              </div>
+            ` : `
+              ${!quiz.checked ? `
+                <button type="button" class="btn btn-primary btn-block" data-action="q-check">Cek Kunci Jawaban</button>
+              ` : `
+                <div class="panel mb-3">
+                  <div class="xs bold muted mb-1">Kunci Jawaban:</div>
+                  <div class="arabic" style="font-size:1.5rem">${escapeHtml(quiz.mode === 'lanjut' && q.nextAyah ? q.nextAyah.ar : q.ayah.ar)}</div>
+                </div>
+                <div class="grid grid-2">
+                  <button type="button" class="btn btn-primary" data-action="q-judge" data-ok="1">✓ Benar</button>
+                  <button type="button" class="btn btn-danger" data-action="q-judge" data-ok="0">✕ Salah</button>
+                </div>
+              `}
+            `}
+          </div>`;
+      }
+
+      /* ===== TAB 4: TARGET & KALENDER VISUAL ===== */
+      function renderTarget() {
+        const container = document.getElementById('tab-target');
+        const sum = state.targets.summary;
+        const [year, month] = state.targetMonth.split('-').map(Number);
+        const firstDay = new Date(year, month - 1, 1).getDay();
+        const daysInMonth = new Date(year, month, 0).getDate();
+        const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+        const today = todayStr();
+        const cells = [];
+
+        for (let i = 0; i < firstDay; i++) cells.push('<div class="cal-cell empty"></div>');
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ds = `${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+          const rec = state.targets.calendar[ds] || {};
+          const hasH = Boolean(rec.hafalan);
+          const hasM = Boolean(rec.murojaah);
+          const hOk = hasH ? isHafalanTargetAchieved(rec.hafalan) : false;
+          const mOk = hasM ? isMurojaahTargetAchieved(ds) : false;
+
+          let markHtml = '';
+          let statusCls = '';
+          if ((hasH && hOk) || (hasM && mOk)) {
+            markHtml = '<span class="cal-mark ok" title="Target Tercapai">✓</span>';
+            statusCls = 'achieved';
+          } else if ((hasH || hasM) && ds <= today) {
+            markHtml = '<span class="cal-mark fail" title="Target Belum Tercapai">✕</span>';
+            statusCls = 'missed';
+          }
+
+          const cls = ['cal-cell', ds === today ? 'today' : '', ds === state.targetSelectedDate ? 'selected' : '', statusCls].filter(Boolean).join(' ');
+          cells.push(`
+            <div class="${cls}" data-action="t-select-date" data-date="${ds}">
+              ${markHtml}
+              <span>${d}</span>
+              <div class="cal-dots">
+                ${hasH ? '<span class="dot dot-h"></span>' : ''}
+                ${hasM ? '<span class="dot dot-m"></span>' : ''}
+              </div>
+            </div>`);
+        }
+
+        const selRec = state.targets.calendar[state.targetSelectedDate] || {};
+        const selHOk = selRec.hafalan ? isHafalanTargetAchieved(selRec.hafalan) : false;
+        const selMOk = selRec.murojaah ? isMurojaahTargetAchieved(state.targetSelectedDate) : false;
+        const curForm = selRec[state.targetFormTab] || { mode: 'single', s1: 78, s2: 78, a1: 1, a2: 5 };
+        const s1Meta = SURAHS_META.find(s => s.num == curForm.s1) || SURAHS_META[0];
+
+        container.innerHTML = `
+          <div class="card">
+            <div class="flex-between mb-2">
+              <h2>🎯 Target Utama</h2>
+              <button type="button" class="btn btn-sm" data-action="toggle-panel" data-panel="targetEdit">✎ Edit</button>
+            </div>
+            <div class="grid grid-3">
+              <div class="kpi"><div class="kpi-label">Ziyadah/Hari</div><div class="kpi-val">${sum.harian} ayat</div></div>
+              <div class="kpi"><div class="kpi-label">Muroja'ah/Hari</div><div class="kpi-val">${sum.murojaahHarian || 5}x</div></div>
+              <div class="kpi"><div class="kpi-label">Mingguan</div><div class="kpi-val">${sum.mingguan} ayat</div></div>
+            </div>
+            ${openPanels.targetEdit ? `
+              <div class="panel" id="target-edit-panel">
+                <div class="grid grid-2 mb-2">
+                  <div><label class="field-label">Ziyadah Harian (ayat)</label><input type="number" min="1" class="input" id="te-harian" value="${sum.harian}"></div>
+                  <div><label class="field-label">Muroja'ah Harian (x)</label><input type="number" min="1" class="input" id="te-murojaah" value="${sum.murojaahHarian || 5}"></div>
+                </div>
+                <div class="grid grid-2 mb-2">
+                  <div><label class="field-label">Target Utama</label><input class="input" id="te-hafalan" value="${escapeHtml(sum.hafalan)}"></div>
+                  <div><label class="field-label">Mingguan (ayat)</label><input type="number" min="1" class="input" id="te-mingguan" value="${sum.mingguan}"></div>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-action="t-save-summary">Simpan Target</button>
+              </div>` : ''}
+          </div>
+          <div class="card">
+            <div class="flex-between">
+              <button type="button" class="btn btn-sm" data-action="t-month" data-delta="-1">←</button>
+              <strong>${monthNames[month - 1]} ${year}</strong>
+              <button type="button" class="btn btn-sm" data-action="t-month" data-delta="1">→</button>
+            </div>
+            <div class="cal-grid">
+              ${['Min','Sen','Sel','Rab','Kam','Jum','Sab'].map(h => `<div class="cal-head">${h}</div>`).join('')}
+              ${cells.join('')}
+            </div>
+            <div class="xs muted mt-2 flex flex-wrap" style="gap:12px">
+              <span><strong style="color:var(--primary)">✓</strong> Tercapai</span>
+              <span><strong style="color:var(--danger)">✕</strong> Belum Tercapai</span>
+              <span>● Ziyadah</span>
+              <span style="color:var(--accent)">● Muroja'ah</span>
+            </div>
+            <div class="panel mt-3">
+              <div class="flex-between mb-2">
+                <strong class="small">Tanggal: ${state.targetSelectedDate}</strong>
+                <div class="flex">
+                  ${selRec.hafalan ? (selHOk ? '<span class="badge badge-ok">Ziyadah ✓</span>' : '<span class="badge badge-danger">Ziyadah ✕</span>') : ''}
+                  ${selRec.murojaah ? (selMOk ? '<span class="badge badge-ok">Murojaah ✓</span>' : '<span class="badge badge-danger">Murojaah ✕</span>') : ''}
+                </div>
+              </div>
+              <div class="seg-tabs mb-2">
+                <button type="button" class="seg-tab ${state.targetFormTab === 'hafalan' ? 'active' : ''}" data-action="t-form-tab" data-tab="hafalan">Ziyadah</button>
+                <button type="button" class="seg-tab ${state.targetFormTab === 'murojaah' ? 'active' : ''}" data-action="t-form-tab" data-tab="murojaah">Muroja'ah</button>
+              </div>
+              <div class="grid grid-2 mb-2">
+                <label class="btn btn-sm ${curForm.mode === 'single' ? 'btn-soft' : ''}">
+                  <input type="radio" name="t-mode" value="single" ${curForm.mode === 'single' ? 'checked' : ''} data-action="t-mode-change"> Satu Surat
+                </label>
+                <label class="btn btn-sm ${curForm.mode === 'range' ? 'btn-soft' : ''}">
+                  <input type="radio" name="t-mode" value="range" ${curForm.mode === 'range' ? 'checked' : ''} data-action="t-mode-change"> Rentang Surat
+                </label>
+              </div>
+              ${curForm.mode === 'single' ? `
+                <div class="mb-2">
+                  <select class="select" id="tf-s1">
+                    ${SURAHS_META.map(s => `<option value="${s.num}" ${s.num == curForm.s1 ? 'selected' : ''}>${s.num}. ${s.name} (${s.count})</option>`).join('')}
+                  </select>
+                </div>
+                <div class="grid grid-2 mb-2">
+                  <div><label class="field-label">Ayat Awal</label><input type="number" min="1" max="${s1Meta.count}" class="input" id="tf-a1" value="${clamp(curForm.a1 || 1, 1, s1Meta.count)}"></div>
+                  <div><label class="field-label">Ayat Akhir</label><input type="number" min="1" max="${s1Meta.count}" class="input" id="tf-a2" value="${clamp(curForm.a2 || s1Meta.count, 1, s1Meta.count)}"></div>
+                </div>
+              ` : `
+                <div class="grid grid-2 mb-2">
+                  <select class="select" id="tf-s1">${SURAHS_META.map(s => `<option value="${s.num}" ${s.num == curForm.s1 ? 'selected' : ''}>${s.num}. ${s.name}</option>`).join('')}</select>
+                  <select class="select" id="tf-s2">${SURAHS_META.map(s => `<option value="${s.num}" ${s.num == curForm.s2 ? 'selected' : ''}>${s.num}. ${s.name}</option>`).join('')}</select>
+                </div>
+              `}
+              <div class="grid grid-2">
+                <button type="button" class="btn btn-primary btn-sm" data-action="t-save-day">Simpan</button>
+                <button type="button" class="btn btn-danger-soft btn-sm" data-action="t-del-day">Hapus</button>
+              </div>
+            </div>
+          </div>`;
+      }
+
+      /* ===== SVG Chart Helper ===== */
+      function renderBarSvg(labels, values, colorVar = 'var(--primary)') {
+        const w = 360, h = 128, pad = 22, max = Math.max(5, ...values);
+        const bw = Math.max(10, (w - pad * 2) / values.length - 8);
+        const bars = values.map((v, i) => {
+          const bh = Math.round((v / max) * (h - pad * 2));
+          const x = pad + i * ((w - pad * 2) / values.length) + 4;
+          const y = h - pad - bh;
+          return `
+            <rect x="${x}" y="${y}" width="${bw}" height="${Math.max(2, bh)}" rx="4" fill="${colorVar}"/>
+            <text x="${x + bw / 2}" y="${Math.max(11, y - 4)}" font-size="9" text-anchor="middle" fill="var(--text)">${v}</text>
+            <text x="${x + bw / 2}" y="${h - 6}" font-size="9" text-anchor="middle" fill="var(--muted)">${escapeHtml(labels[i])}</text>`;
+        }).join('');
+        return `<svg viewBox="0 0 ${w} ${h}" class="svg-chart">${bars}</svg>`;
+      }
+
+      /* ===== TAB 5: EVALUASI ===== */
+      function renderEvaluasi() {
+        const container = document.getElementById('tab-evaluasi');
+        const days = Array.from({ length: 7 }, (_, i) => addDays(todayStr(), -(6 - i)));
+        let totalTikrar7 = 0, totalMurojaah7 = 0, totalMin7 = 0, streak = 0;
+        const dailyRows = days.map(ds => {
+          const d = getDaily(ds);
+          totalTikrar7 += d.tikrar || 0;
+          totalMurojaah7 += d.murojaah || 0;
+          totalMin7 += d.minutes || 0;
+          return { ds, ...d };
+        });
+        for (let i = days.length - 1; i >= 0; i--) {
+          const d = getDaily(days[i]);
+          if ((d.tikrar || 0) > 0 || (d.murojaah || 0) > 0 || (d.minutes || 0) > 0) streak++;
+          else break;
+        }
+        const memCount = Object.values(state.progress).filter(p => p.memorized).length;
+        const mutqinCount = Object.values(state.progress).filter(p => p.mutqin).length;
+
+        container.innerHTML = `
+          <div class="card">
+            <h2 class="mb-2">📊 Evaluasi 7 Hari</h2>
+            <div class="kpi-grid kpi-4 mb-3">
+              <div class="kpi"><div class="kpi-label">Streak</div><div class="kpi-val">${streak} hr</div></div>
+              <div class="kpi"><div class="kpi-label">Tikrar 7h</div><div class="kpi-val">${totalTikrar7}x</div></div>
+              <div class="kpi"><div class="kpi-label">Muroja'ah 7h</div><div class="kpi-val">${totalMurojaah7}x</div></div>
+              <div class="kpi"><div class="kpi-label">Mutqin</div><div class="kpi-val">${mutqinCount} ayat</div></div>
+            </div>
+            <div class="panel mb-3">
+              <strong class="small">Grafik Ziyadah (Tikrar)</strong>
+              ${renderBarSvg(dailyRows.map(r => r.ds.slice(8)), dailyRows.map(r => r.tikrar || 0), 'var(--primary)')}
+            </div>
+            <div class="panel mb-3">
+              <strong class="small">Grafik Muroja'ah</strong>
+              ${renderBarSvg(dailyRows.map(r => r.ds.slice(8)), dailyRows.map(r => r.murojaah || 0), 'var(--accent)')}
+            </div>
+            <div class="xs muted" style="text-align:right">Total Hafal: ${memCount}/${TOTAL_JUZ30_AYAHS} ayat • Durasi 7h: ${totalMin7} mnt</div>
+          </div>`;
+      }
+
+      /* ===== TAB 6: REKAP ===== */
+      function renderRekap() {
+        const container = document.getElementById('tab-rekap');
+
+        const hafalSurahs = SURAHS_META.filter(s => {
+          const list = getSurahAyahs(s.num);
+          return list.length > 0 && list.every(a => state.progress[getAyahKey(s.num, a.n)]?.memorized);
+        });
+        const mutqinSurahs = SURAHS_META.filter(s => {
+          const list = getSurahAyahs(s.num);
+          return list.length > 0 && list.every(a => state.progress[getAyahKey(s.num, a.n)]?.mutqin);
+        });
+
+        const last7 = Array.from({ length: 7 }, (_, i) => addDays(todayStr(), -(6 - i)));
+        const sumH7 = last7.reduce((a, ds) => a + (getDaily(ds).hafal || 0), 0);
+        const sumT7 = last7.reduce((a, ds) => a + (getDaily(ds).tikrar || 0), 0);
+        const sumM7 = last7.reduce((a, ds) => a + (getDaily(ds).murojaah || 0), 0);
+
+        const allDaily = Object.entries(state.daily).sort((a, b) => b[0].localeCompare(a[0]));
+        const monthlyTotals = {};
+        allDaily.forEach(([ds, d]) => {
+          const ym = ds.slice(0, 7);
+          if (!monthlyTotals[ym]) monthlyTotals[ym] = { tikrar: 0, murojaah: 0, hafal: 0 };
+          monthlyTotals[ym].tikrar += d.tikrar || 0;
+          monthlyTotals[ym].murojaah += d.murojaah || 0;
+          monthlyTotals[ym].hafal += d.hafal || 0;
+        });
+
+        const isHafalanSec = state.rekapSection === 'hafalan';
+
+        container.innerHTML = `
+          <div class="card">
+            <h2 class="mb-2">🗂 Rekap Hafalan</h2>
+            <div class="seg-tabs mb-3">
+              <button type="button" class="seg-tab ${isHafalanSec ? 'active' : ''}" data-action="rekap-sec" data-sec="hafalan">Capaian Hafalan</button>
+              <button type="button" class="seg-tab ${!isHafalanSec ? 'active' : ''}" data-action="rekap-sec" data-sec="murojaah">Rekap Muroja'ah</button>
+            </div>
+
+            ${isHafalanSec ? `
+              <div class="kpi-grid mb-3">
+                <div class="kpi"><div class="kpi-label">Hafalan 1 Minggu</div><div class="kpi-val">${sumH7} ayat (${sumT7}x tikrar)</div></div>
+                <div class="kpi"><div class="kpi-label">Surat Hafal / Mutqin</div><div class="kpi-val">${hafalSurahs.length} / ${mutqinSurahs.length}</div></div>
+              </div>
+              <div class="chip-row mb-2">
+                <button type="button" class="chip ${state.rekapRange === 'mingguan' ? 'active' : ''}" data-action="rekap-range" data-range="mingguan">Mingguan</button>
+                <button type="button" class="chip ${state.rekapRange === 'bulanan' ? 'active' : ''}" data-action="rekap-range" data-range="bulanan">Bulanan</button>
+              </div>
+              <div class="table-wrap mb-3">
+                <table>
+                  <thead><tr><th>Periode</th><th>Ayat Hafal</th><th>Tikrar</th></tr></thead>
+                  <tbody>
+                    ${state.rekapRange === 'mingguan'
+                      ? last7.map(ds => { const d = getDaily(ds); return `<tr><td>${ds}</td><td>${d.hafal || 0}</td><td>${d.tikrar || 0}x</td></tr>`; }).join('')
+                      : Object.entries(monthlyTotals).slice(0, 6).map(([ym, d]) => `<tr><td>${ym}</td><td>${d.hafal}</td><td>${d.tikrar}x</td></tr>`).join('') || '<tr><td colspan="3" class="muted">Belum ada data</td></tr>'
+                    }
+                  </tbody>
+                </table>
+              </div>
+            ` : `
+              <div class="kpi-grid mb-3">
+                <div class="kpi"><div class="kpi-label">Muroja'ah 7 Hari</div><div class="kpi-val">${sumM7}x</div></div>
+                <div class="kpi"><div class="kpi-label">Rata-rata / Hari</div><div class="kpi-val">${(sumM7 / 7).toFixed(1)}x</div></div>
+              </div>
+              <div class="panel mb-3">
+                <strong class="small">Grafik Muroja'ah Mingguan</strong>
+                ${renderBarSvg(last7.map(ds => ds.slice(8)), last7.map(ds => getDaily(ds).murojaah || 0), 'var(--accent)')}
+              </div>
+            `}
+          </div>
+
+          <div class="card">
+            <h3 class="mb-2" style="font-size:0.95rem">📚 Data Surat Hafal & Mutqin</h3>
+            <p class="xs muted mb-2">Ketuk nama surat untuk melihat rincian ayat yang sudah <strong>Mutqin</strong>, <strong>Hafal</strong>, atau <strong>Belum</strong>.</p>
+            <div class="chip-row mb-2">
+              ${SURAHS_META.map(s => {
+                const list = getSurahAyahs(s.num);
+                const mCount = list.filter(a => state.progress[getAyahKey(s.num, a.n)]?.mutqin).length;
+                const hCount = list.filter(a => state.progress[getAyahKey(s.num, a.n)]?.memorized).length;
+                let cls = 'badge';
+                if (mCount === list.length && list.length > 0) cls = 'badge badge-ok';
+                else if (hCount === list.length && list.length > 0) cls = 'badge badge-warn';
+                return `<button type="button" class="${cls}" data-action="open-surah-detail" data-surah="${s.num}">${s.num}. ${s.name} (${hCount}/${s.count})</button>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }
+
+      function openSurahDetailModal(surahNum) {
+        const meta = SURAHS_META.find(s => s.num === surahNum);
+        if (!meta) return;
+        const list = getSurahAyahs(surahNum);
+        const modal = document.getElementById('surah-detail-modal');
+        const ov = document.getElementById('surah-detail-overlay');
+
+        modal.innerHTML = `
+          <div class="flex-between mb-2">
+            <div>
+              <h3>${meta.num}. ${meta.name} (${meta.ar})</h3>
+              <p class="xs muted">Ketuk nomor ayat untuk ubah status: Belum → Hafal → Mutqin</p>
+            </div>
+            <button type="button" class="icon-btn" id="btn-close-surah-detail" aria-label="Tutup">✕</button>
+          </div>
+          <div class="xs muted flex flex-wrap mb-2" style="gap:10px">
+            <span class="badge">Belum</span>
+            <span class="badge badge-warn">Hafal</span>
+            <span class="badge badge-ok">Mutqin</span>
+          </div>
+          <div class="ayah-chip-grid">
+            ${list.map(a => {
+              const key = getAyahKey(meta.num, a.n);
+              const p = state.progress[key] || {};
+              const cls = p.mutqin ? 'mutqin' : (p.memorized ? 'hafal' : '');
+              return `<button type="button" class="ayah-chip ${cls}" data-action="cycle-ayah-status" data-surah="${meta.num}" data-ayah="${a.n}">${a.n}</button>`;
+            }).join('')}
+          </div>
+        `;
+        ov.classList.remove('hidden');
+        document.getElementById('btn-close-surah-detail').onclick = () => ov.classList.add('hidden');
+      }
+
+      function renderActiveTab() {
+        document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+        const activeEl = document.getElementById('tab-' + state.activeTab);
+        if (activeEl) activeEl.classList.remove('hidden');
+        document.querySelectorAll('.nav-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === state.activeTab));
+
+        if (state.activeTab === 'ziyadah') renderZiyadah();
+        else if (state.activeTab === 'murojaah') renderMurojaah();
+        else if (state.activeTab === 'ujian') renderUjian();
+        else if (state.activeTab === 'target') renderTarget();
+        else if (state.activeTab === 'evaluasi') renderEvaluasi();
+        else if (state.activeTab === 'rekap') renderRekap();
+      }
+
+      /* ===== Event Delegation ===== */
+      document.addEventListener('click', (e) => {
+        const navBtn = e.target.closest('.nav-tab');
+        if (navBtn) {
+          state.activeTab = navBtn.dataset.tab;
+          saveState(); renderActiveTab(); window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const act = el.dataset.action;
+
+        switch (act) {
+          case 'toggle-panel':
+            openPanels[el.dataset.panel] = !openPanels[el.dataset.panel];
+            renderActiveTab(); break;
+          case 'toggle-trans':
+            state.showTrans = !state.showTrans; saveState(); renderActiveTab(); break;
+          case 'set-mask':
+            state.maskPct = Number(el.dataset.pct); revealedWords.clear(); saveState(); renderActiveTab(); break;
+          case 'toggle-word': {
+            const idx = Number(el.dataset.widx);
+            if (revealedWords.has(idx)) revealedWords.delete(idx);
+            else revealedWords.add(idx);
+            renderActiveTab(); break;
+          }
+          case 'toggle-word-quiz': {
+            const idx = Number(el.dataset.widx);
+            if (quizRevealedWords.has(idx)) quizRevealedWords.delete(idx);
+            else quizRevealedWords.add(idx);
+            renderUjian(); break;
+          }
+          case 'reset-reveal':
+            revealedWords.clear(); renderActiveTab(); break;
+          case 'q-reset-reveal':
+            quizRevealedWords.clear(); renderUjian(); break;
+          case 'toggle-mem': {
+            const p = getProgress(el.dataset.key);
+            p.memorized = !p.memorized;
+            if (!p.memorized) p.mutqin = false;
+            else { const d = getDaily(todayStr()); d.hafal = (d.hafal || 0) + 1; }
+            saveState(); renderActiveTab();
+            showToast(p.memorized ? 'Ditandai Hafal ✓' : 'Ditandai Belum Hafal');
+            break;
+          }
+          case 'toggle-mutqin': {
+            const p = getProgress(el.dataset.key);
+            p.mutqin = !p.mutqin;
+            if (p.mutqin) p.memorized = true;
+            saveState(); renderActiveTab();
+            showToast(p.mutqin ? 'Ditandai Mutqin ★' : 'Status Mutqin dilepas');
+            break;
+          }
+          case 'cycle-ayah-status': {
+            const sNum = Number(el.dataset.surah);
+            const aNum = Number(el.dataset.ayah);
+            const p = getProgress(getAyahKey(sNum, aNum));
+            if (!p.memorized) { p.memorized = true; p.mutqin = false; }
+            else if (!p.mutqin) { p.mutqin = true; }
+            else { p.memorized = false; p.mutqin = false; }
+            saveState();
+            openSurahDetailModal(sNum);
+            renderRekap();
+            break;
+          }
+          case 'open-surah-detail':
+            openSurahDetailModal(Number(el.dataset.surah)); break;
+          case 'tikrar-add': {
+            const delta = Number(el.dataset.delta);
+            const p = getProgress(el.dataset.key);
+            p.tikrar = Math.max(0, (p.tikrar || 0) + delta);
+            if (delta > 0) { const d = getDaily(todayStr()); d.tikrar = (d.tikrar || 0) + 1; }
+            saveState(); renderActiveTab(); break;
+          }
+          case 'tikrar-reset':
+            getProgress(el.dataset.key).tikrar = 0; saveState(); renderActiveTab(); break;
+          case 'z-prev': stepZiyadah(-1); break;
+          case 'z-next': stepZiyadah(1); break;
+          case 'm-prev': stepMurojaah(-1); break;
+          case 'm-next': stepMurojaah(1); break;
+          case 'm-count-up': {
+            const d = getDaily(todayStr()); d.murojaah = (d.murojaah || 0) + 1;
+            saveState(); showToast("Muroja'ah +1 tercatat"); stepMurojaah(1); break;
+          }
+          case 'play-audio': playAyahAudio(Number(el.dataset.surah), Number(el.dataset.ayah)); break;
+          case 'audio-toggle-loop': state.audio.loop = !state.audio.loop; saveState(); renderActiveTab(); break;
+          case 'audio-toggle-autonext': state.audio.autoNext = !state.audio.autoNext; saveState(); renderActiveTab(); break;
+          case 'audio-download-surah': downloadSurahAudio(Number(el.dataset.surah)); break;
+          case 'audio-download-all': downloadAllJuz30Audio(); break;
+          case 'timer-preset': {
+            const m = Number(el.dataset.min);
+            state.timer = { endTs: null, remainSec: m * 60, running: false, durationMin: m };
+            saveState(); renderActiveTab(); break;
+          }
+          case 'timer-set-custom': {
+            const m = clamp(document.getElementById('custom-timer-min')?.value || 10, 1, 120);
+            state.timer = { endTs: null, remainSec: m * 60, running: false, durationMin: m };
+            saveState(); renderActiveTab(); break;
+          }
+          case 'timer-toggle': {
+            if (state.timer.running) {
+              state.timer.remainSec = getRemainingSec(); state.timer.running = false; state.timer.endTs = null;
+            } else {
+              const sec = getRemainingSec() || state.timer.durationMin * 60;
+              state.timer.remainSec = sec; state.timer.endTs = Date.now() + sec * 1000; state.timer.running = true;
+              startTimerLoop();
+            }
+            saveState(); renderActiveTab(); break;
+          }
+          case 'timer-reset':
+            state.timer.running = false; state.timer.endTs = null; state.timer.remainSec = state.timer.durationMin * 60;
+            saveState(); renderActiveTab(); break;
+          case 'timer-save': {
+            const elapsed = Math.max(1, Math.round((state.timer.durationMin * 60 - getRemainingSec()) / 60));
+            const d = getDaily(todayStr()); d.minutes = (d.minutes || 0) + elapsed;
+            saveState(); showToast(`Durasi +${elapsed} mnt disimpan`); renderActiveTab(); break;
+          }
+          case 'q-mode': quiz.mode = el.dataset.val; renderUjian(); break;
+          case 'q-start': buildQuizQuestions(false); break;
+          case 'q-reset': quiz.active = false; quiz.finished = false; quizRevealedWords.clear(); renderUjian(); break;
+          case 'q-check': quiz.checked = true; renderUjian(); break;
+          case 'q-judge': {
+            const ok = el.dataset.ok === '1'; playSfx(ok);
+            if (ok) quiz.score++; else quiz.wrongs.push(quiz.questions[quiz.idx]);
+            quizRevealedWords.clear();
+            if (quiz.idx >= quiz.questions.length - 1) { quiz.finished = true; quiz.active = false; }
+            else { quiz.idx++; quiz.checked = false; }
+            renderUjian(); break;
+          }
+          case 'q-pick': {
+            quiz.selectedOpt = el.dataset.opt; quiz.checked = true;
+            const ok = quiz.selectedOpt === quiz.questions[quiz.idx].answer; playSfx(ok);
+            if (ok) quiz.score++; else quiz.wrongs.push(quiz.questions[quiz.idx]);
+            renderUjian(); break;
+          }
+          case 'q-next':
+            quizRevealedWords.clear();
+            if (quiz.idx >= quiz.questions.length - 1) { quiz.finished = true; quiz.active = false; }
+            else { quiz.idx++; quiz.checked = false; quiz.selectedOpt = null; }
+            renderUjian(); break;
+          case 'q-retry-wrong': buildQuizQuestions(true); break;
+          case 't-save-summary': {
+            state.targets.summary.hafalan = document.getElementById('te-hafalan').value.trim() || 'Juz 30';
+            state.targets.summary.harian = clamp(document.getElementById('te-harian').value, 1, TOTAL_JUZ30_AYAHS);
+            state.targets.summary.murojaahHarian = clamp(document.getElementById('te-murojaah').value, 1, 200);
+            state.targets.summary.mingguan = clamp(document.getElementById('te-mingguan').value, 1, TOTAL_JUZ30_AYAHS);
+            openPanels.targetEdit = false; saveState(); renderTarget(); showToast('Target disimpan'); break;
+          }
+          case 't-month': {
+            const [y, m] = state.targetMonth.split('-').map(Number);
+            const dt = new Date(y, m - 1 + Number(el.dataset.delta), 1);
+            state.targetMonth = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+            saveState(); renderTarget(); break;
+          }
+          case 't-select-date': state.targetSelectedDate = el.dataset.date; saveState(); renderTarget(); break;
+          case 't-form-tab': state.targetFormTab = el.dataset.tab; renderTarget(); break;
+          case 't-save-day': {
+            let s1 = Number(document.getElementById('tf-s1').value);
+            const mode = document.querySelector('input[name="t-mode"]:checked')?.value || 'single';
+            let payload;
+            if (mode === 'single') {
+              const meta1 = SURAHS_META.find(s => s.num === s1) || SURAHS_META[0];
+              const a1 = clamp(document.getElementById('tf-a1').value, 1, meta1.count);
+              const a2 = clamp(document.getElementById('tf-a2').value, a1, meta1.count);
+              payload = { mode, s1, s2: s1, a1, a2 };
+            } else {
+              let s2 = Number(document.getElementById('tf-s2').value);
+              if (s2 < s1) [s1, s2] = [s2, s1];
+              payload = { mode, s1, s2, a1: 1, a2: 1 };
+            }
+            if (!state.targets.calendar[state.targetSelectedDate]) state.targets.calendar[state.targetSelectedDate] = {};
+            state.targets.calendar[state.targetSelectedDate][state.targetFormTab] = payload;
+            saveState(); renderTarget(); showToast('Target tanggal disimpan'); break;
+          }
+          case 't-del-day': {
+            if (state.targets.calendar[state.targetSelectedDate]) {
+              delete state.targets.calendar[state.targetSelectedDate][state.targetFormTab];
+              if (!Object.keys(state.targets.calendar[state.targetSelectedDate]).length) delete state.targets.calendar[state.targetSelectedDate];
+            }
+            saveState(); renderTarget(); showToast('Target tanggal dihapus'); break;
+          }
+          case 'rekap-sec': state.rekapSection = el.dataset.sec; saveState(); renderRekap(); break;
+          case 'rekap-range': state.rekapRange = el.dataset.range; saveState(); renderRekap(); break;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const el = e.target; const act = el.dataset.action;
+        if (!act) return;
+        if (act === 'z-select-surah') { state.surahIndex = Number(el.value); state.ayahIndex = 0; revealedWords.clear(); saveState(); renderZiyadah(); }
+        else if (act === 'z-select-ayah') { state.ayahIndex = Number(el.value); revealedWords.clear(); saveState(); renderZiyadah(); }
+        else if (act === 'm-filter-status') { state.mFilter = el.value; state.mCursor = 0; saveState(); renderMurojaah(); }
+        else if (act === 'm-filter-surah') { state.mSurahFilter = el.value; state.mCursor = 0; saveState(); renderMurojaah(); }
+        else if (act === 'audio-repeat') { state.audio.repeat = Number(el.value); saveState(); }
+        else if (act === 'audio-rate') { state.audio.rate = Number(el.value); audioEl.playbackRate = state.audio.rate; saveState(); }
+        else if (act === 'q-scope') quiz.scope = el.value;
+        else if (act === 'q-count') quiz.count = Number(el.value);
+        else if (act === 't-mode-change') {
+          if (!state.targets.calendar[state.targetSelectedDate]) state.targets.calendar[state.targetSelectedDate] = {};
+          const prev = state.targets.calendar[state.targetSelectedDate][state.targetFormTab] || { s1: 78, s2: 78, a1: 1, a2: 5 };
+          state.targets.calendar[state.targetSelectedDate][state.targetFormTab] = { ...prev, mode: el.value };
+          renderTarget();
+        }
+      });
+
+      /* ===== Overlays ===== */
+      const drawerOv = document.getElementById('drawer-overlay');
+      const guideOv = document.getElementById('guide-overlay');
+      const feedbackOv = document.getElementById('feedback-overlay');
+      const surahDetailOv = document.getElementById('surah-detail-overlay');
+      const optTheme = document.getElementById('opt-theme');
+      const optTrans = document.getElementById('opt-toggle-trans');
+      const optSfx = document.getElementById('opt-toggle-sfx');
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        state.theme = t;
+        if (optTheme) optTheme.value = t;
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute('content', THEME_COLORS[t] || '#1f6f54');
+      }
+      function closeAllOverlays() {
+        drawerOv.classList.add('hidden');
+        guideOv.classList.add('hidden');
+        feedbackOv.classList.add('hidden');
+        surahDetailOv.classList.add('hidden');
+        lastFocusEl?.focus();
+      }
+      document.getElementById('btn-drawer').addEventListener('click', () => {
+        optTrans.textContent = state.showTrans ? 'On' : 'Off';
+        optSfx.textContent = state.sfx ? 'On' : 'Off';
+        updateOfflineUI(); drawerOv.classList.remove('hidden');
+      });
+      document.getElementById('btn-close-drawer').addEventListener('click', closeAllOverlays);
+      drawerOv.addEventListener('click', e => { if (e.target === drawerOv) closeAllOverlays(); });
+      document.getElementById('btn-guide').addEventListener('click', () => guideOv.classList.remove('hidden'));
+      document.getElementById('btn-close-guide').addEventListener('click', closeAllOverlays);
+      document.getElementById('btn-guide-ok').addEventListener('click', closeAllOverlays);
+      guideOv.addEventListener('click', e => { if (e.target === guideOv) closeAllOverlays(); });
+      document.getElementById('btn-feedback').addEventListener('click', () => feedbackOv.classList.remove('hidden'));
+      document.getElementById('btn-close-feedback').addEventListener('click', closeAllOverlays);
+      feedbackOv.addEventListener('click', e => { if (e.target === feedbackOv) closeAllOverlays(); });
+      surahDetailOv.addEventListener('click', e => { if (e.target === surahDetailOv) closeAllOverlays(); });
+
+      optTheme.addEventListener('change', e => { applyTheme(e.target.value); saveState(); });
+      optTrans.addEventListener('click', () => { state.showTrans = !state.showTrans; optTrans.textContent = state.showTrans ? 'On' : 'Off'; saveState(); renderActiveTab(); });
+      optSfx.addEventListener('click', () => { state.sfx = !state.sfx; optSfx.textContent = state.sfx ? 'On' : 'Off'; saveState(); });
+      document.getElementById('opt-download-all').addEventListener('click', downloadAllJuz30Audio);
+      document.getElementById('opt-cancel-download').addEventListener('click', cancelAllDownloads);
+      document.getElementById('opt-clear-audio').addEventListener('click', idbClearAudio);
+      document.getElementById('opt-sync-api').addEventListener('click', () => syncQuranAPI(true));
+
+      document.getElementById('opt-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ruang-hafalan-juz30-${todayStr()}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        showToast('Data diekspor!');
+      });
+      document.getElementById('opt-import').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            state = normalizeState(JSON.parse(reader.result));
+            saveState(); applyTheme(state.theme); renderActiveTab();
+            showToast('Data berhasil diimpor!');
+          } catch (err) { showToast('File JSON tidak valid'); }
+          finally { e.target.value = ''; }
+        };
+        reader.readAsText(file);
+      });
+      document.getElementById('opt-reset').addEventListener('click', e => {
+        if (!resetConfirm) {
+          resetConfirm = true; e.target.textContent = '⚠ Klik lagi untuk konfirmasi';
+          setTimeout(() => { resetConfirm = false; e.target.textContent = '🗑 Reset Data (2 Langkah)'; }, 4000);
+          return;
+        }
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState(); resetConfirm = false;
+        applyTheme(state.theme); renderActiveTab(); closeAllOverlays();
+        showToast('Semua data direset');
+      });
+
+      document.getElementById('btn-fb-copy').addEventListener('click', () => {
+        const cat = document.getElementById('fb-category').value;
+        const tab = document.getElementById('fb-tab').value;
+        const msg = document.getElementById('fb-message').value || '-';
+        copyTextSafe(`Kategori: ${cat}\nTab: ${tab}\nPesan: ${msg}`, 'Laporan disalin!');
+      });
+      document.getElementById('btn-fb-device').addEventListener('click', () => {
+        copyTextSafe(`Layar: ${window.innerWidth}x${window.innerHeight}`, 'Info perangkat disalin!');
+      });
+      document.getElementById('btn-fb-form').addEventListener('click', () => {
+        if (!FEEDBACK_FORM_URL) { showToast('Atur link Google Form terlebih dahulu'); return; }
+        window.open(FEEDBACK_FORM_URL, '_blank', 'noopener,noreferrer');
+      });
+
+      applyTheme(state.theme);
+      renderActiveTab();
+      startTimerLoop();
+      refreshAudioCacheKeys();
+      syncQuranAPI(false);
+    })();
+  </script>
+</body>
+</html>
