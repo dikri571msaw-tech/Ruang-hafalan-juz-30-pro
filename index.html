@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="id" data-theme="klasik">
-<head>
+<head> 
+  <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#1B4332">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1f6f54" />
@@ -2357,5 +2359,12 @@
       syncQuranAPI(false);
     })();
   </script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
 </body>
 </html>
